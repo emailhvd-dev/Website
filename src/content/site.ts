@@ -309,7 +309,7 @@ export const SITE_COPY = {
         instagramUrl: "https://www.instagram.com/powerduo_20s/",
         initials: "PD",
         accentClass: "bg-orange text-black",
-        avatar: "",
+        avatar: "/clients/powerduo_20s.jpg",
       },
       {
         id: "keerti.purswani",
@@ -320,7 +320,7 @@ export const SITE_COPY = {
         instagramUrl: "https://www.instagram.com/keerti.purswani/?hl=en",
         initials: "KP",
         accentClass: "bg-violet text-cream",
-        avatar: "",
+        avatar: "/clients/keerti.purswani.jpg",
       },
       {
         id: "sejcurates",
@@ -331,7 +331,7 @@ export const SITE_COPY = {
         instagramUrl: "https://www.instagram.com/sejcurates",
         initials: "SC",
         accentClass: "bg-cobalt text-cream",
-        avatar: "",
+        avatar: "/clients/sejcurates.jpg",
       },
       {
         id: "happilyeverafter.reels",
@@ -342,7 +342,7 @@ export const SITE_COPY = {
         instagramUrl: "https://www.instagram.com/happilyeverafter.reels/",
         initials: "HE",
         accentClass: "bg-charcoal text-cream",
-        avatar: "",
+        avatar: "/clients/happilyeverafter.reels.jpg",
       },
       {
         id: "pawanraikwar",
@@ -353,7 +353,7 @@ export const SITE_COPY = {
         instagramUrl: "https://www.instagram.com/pawanraikwar/",
         initials: "PR",
         accentClass: "bg-teal text-cream",
-        avatar: "",
+        avatar: "/clients/pawanraikwar.jpg",
       },
       {
         id: "kopaldhariwal",
@@ -364,7 +364,7 @@ export const SITE_COPY = {
         instagramUrl: "https://www.instagram.com/kopaldhariwal/",
         initials: "KD",
         accentClass: "bg-orange text-black",
-        avatar: "",
+        avatar: "/clients/kopaldhariwal.jpg",
       },
       {
         id: "physionation_drdimpy",
@@ -375,7 +375,7 @@ export const SITE_COPY = {
         instagramUrl: "https://www.instagram.com/physionation_drdimpy/",
         initials: "DD",
         accentClass: "bg-violet text-cream",
-        avatar: "",
+        avatar: "/clients/physionation_drdimpy.jpg",
       },
       {
         id: "riyaelity",
@@ -386,7 +386,7 @@ export const SITE_COPY = {
         instagramUrl: "https://www.instagram.com/riyaelity/",
         initials: "RE",
         accentClass: "bg-cobalt text-cream",
-        avatar: "",
+        avatar: "/clients/riyaelity.jpg",
       },
     ] satisfies FeedbackItem[],
   },
