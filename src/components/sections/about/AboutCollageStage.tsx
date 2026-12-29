@@ -171,24 +171,26 @@ export function AboutCollageStage({
 
   const [thinkCard, shootCard, buildCard] = cards;
 
-  // Touch / narrow / reduced motion: clean calm overlapping 4:3 stack with H / V / D full-form badges
+  // Touch / narrow / reduced motion: tactile neo-brutalist polaroid stack with corner HVD stamp
   if (!interactive) {
+    const mobileTilts = ["-rotate-[1.2deg]", "rotate-[1.1deg]", "-rotate-[0.9deg]"];
     return (
-      <div className="mx-auto w-full max-w-[520px]">
-        <div className="mb-4 flex justify-center">
-          <span className="inline-block -rotate-3 rounded-xl border-2 border-charcoal bg-teal px-6 py-2 font-display text-4xl leading-none tracking-tight text-cream uppercase shadow-[5px_5px_0_0_rgba(26,26,26,0.35)]">
-            HVD
-          </span>
-        </div>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-3">
+      <div className="mx-auto w-full max-w-[520px] pt-2">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-4">
           {cards.map((card, idx) => (
             <figure
               key={card.id}
-              className={`relative overflow-hidden rounded-lg border-2 border-cream bg-cream shadow-[0_14px_26px_-14px_rgba(26,26,26,0.45)] ${
-                idx === 2 ? "sm:col-span-2 sm:mx-auto sm:w-[70%]" : ""
-              }`}
+              className={`relative rounded-[18px] border-2 border-charcoal bg-cream shadow-[6px_6px_0_0_#1A1A1A] ${
+                mobileTilts[idx % mobileTilts.length]
+              } ${idx === 2 ? "sm:col-span-2 sm:mx-auto sm:w-[72%]" : ""}`}
             >
-              <div className="relative aspect-[4/3] w-full">
+              {/* Tactile green HVD stamp tucked onto the first card corner */}
+              {idx === 0 && (
+                <span className="absolute -top-4 right-3 z-20 inline-block rotate-[5deg] rounded-xl border-2 border-charcoal bg-teal px-4 py-1.5 font-display text-2xl leading-none tracking-tight text-cream uppercase shadow-[4px_4px_0_0_#1A1A1A]">
+                  HVD
+                </span>
+              )}
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-t-[16px] border-b-2 border-charcoal sm:aspect-[4/3]">
                 <Image
                   src={card.src}
                   alt={card.alt}
@@ -197,15 +199,20 @@ export function AboutCollageStage({
                   className={`object-cover ${idx === 2 ? "object-center" : "object-top"}`}
                 />
               </div>
-              <figcaption className="flex items-baseline gap-2 bg-cream px-3 py-2 text-charcoal">
-                <span className="font-display text-lg leading-none text-orange">
-                  {card.letter} —
-                </span>
-                <span
-                  style={{ fontFamily: "var(--font-caveat), Caveat, cursive" }}
-                  className="text-xl leading-none font-bold"
-                >
-                  {card.fullForm}
+              <figcaption className="flex items-center justify-between gap-2 rounded-b-[16px] bg-cream px-3.5 py-2.5 text-charcoal">
+                <div className="flex items-baseline gap-1.5">
+                  <span className="font-display text-xl leading-none text-orange">
+                    {card.letter} —
+                  </span>
+                  <span
+                    style={{ fontFamily: "var(--font-caveat), Caveat, cursive" }}
+                    className="text-xl leading-none font-bold"
+                  >
+                    {card.fullForm}
+                  </span>
+                </div>
+                <span className="font-mono text-[10px] font-semibold tracking-[0.08em] text-charcoal/55 tabular-nums">
+                  0{idx + 1}
                 </span>
               </figcaption>
             </figure>

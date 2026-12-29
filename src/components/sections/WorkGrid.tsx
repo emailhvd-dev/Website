@@ -399,7 +399,7 @@ export function WorkGrid() {
       data-header-theme="cream"
       aria-labelledby="work-heading"
       onKeyDown={handleKeyDown}
-      className="relative flex min-h-[100svh] items-center overflow-hidden scroll-mt-[72px] bg-cream pt-[76px] pb-6 text-charcoal lg:h-[100svh] lg:min-h-[600px]"
+      className="relative flex min-h-[100svh] items-center overflow-hidden scroll-mt-[72px] bg-cream pt-[88px] pb-10 text-charcoal lg:h-[100svh] lg:min-h-[600px] lg:pt-[76px] lg:pb-6"
     >
       {/* Decorative right-edge brand color dot stack */}
       <div
@@ -414,8 +414,8 @@ export function WorkGrid() {
       </div>
 
       <div className="hvd-container">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8">
-          {/* Left column (cols 1–4): Stacked Display Title, copy, avatar selector, counter & filters */}
+        <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8">
+          {/* Left column (cols 1–4): Stacked Display Title on desktop, compact 2-line lockup on mobile */}
           <div className="lg:col-span-4">
             <p className="hvd-mono-label text-charcoal/70">
               {SITE_COPY.work.eyebrow}
@@ -425,20 +425,24 @@ export function WorkGrid() {
               id="work-heading"
               className="hvd-display-section mt-2 text-charcoal leading-[0.9]"
             >
-              <span className="block">Less</span>
-              <span className="block">talk.</span>
-              <span
-                className="block text-orange"
-                style={{ textShadow: "3px 3px 0 #1A1A1A" }}
-              >
-                More
+              <span className="block lg:block">
+                <span className="mr-2 inline-block lg:mr-0 lg:block">Less</span>
+                <span className="inline-block lg:block">talk.</span>
               </span>
-              <span className="inline-flex items-baseline gap-2">
-                <span>work</span>
+              <span className="block lg:block">
                 <span
-                  aria-hidden="true"
-                  className="inline-block h-[0.17em] w-[0.17em] bg-orange"
-                />
+                  className="mr-2 inline-block text-orange lg:mr-0 lg:block"
+                  style={{ textShadow: "3px 3px 0 #1A1A1A" }}
+                >
+                  More
+                </span>
+                <span className="inline-flex items-baseline gap-2">
+                  <span>work</span>
+                  <span
+                    aria-hidden="true"
+                    className="inline-block h-[0.17em] w-[0.17em] bg-orange"
+                  />
+                </span>
               </span>
             </h2>
 
@@ -663,10 +667,10 @@ export function WorkGrid() {
                 })}
               </div>
             ) : (
-              /* Mobile / touch / reduced motion: smooth native horizontal swipe strip */
+              /* Mobile / touch / reduced motion: full-bleed edge-to-edge swipe carousel */
               <div
                 ref={swipeTrackRef}
-                className="hvd-no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto pr-8 pb-5 pt-2"
+                className="hvd-no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pt-2 pb-5 scroll-pl-5 sm:mx-0 sm:px-0 sm:scroll-pl-0 sm:gap-5"
               >
                 {visibleProjects.map((project, idx) => {
                   const pillStyle =
@@ -677,40 +681,40 @@ export function WorkGrid() {
                       ref={(node) => {
                         swipeCardRefs.current[idx] = node;
                       }}
-                      className="relative aspect-[3/4.05] w-[82%] shrink-0 snap-start overflow-hidden rounded-[22px] border-2 border-charcoal bg-charcoal shadow-[8px_8px_0_0_#1A1A1A] sm:w-[46%]"
+                      className="relative aspect-[3/3.85] w-[78vw] max-w-[310px] shrink-0 snap-start overflow-hidden rounded-[22px] border-2 border-charcoal bg-charcoal shadow-[7px_7px_0_0_#1A1A1A] sm:aspect-[3/4.05] sm:w-[46%] sm:max-w-none"
                     >
                       <Image
                         src={project.thumbnail}
                         alt={project.title}
                         fill
-                        sizes="(max-width: 640px) 82vw, 44vw"
+                        sizes="(max-width: 640px) 78vw, 44vw"
                         className="object-cover"
                       />
                       <div
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-x-0 bottom-0 h-[56%] bg-gradient-to-t from-black/88 via-black/45 to-transparent"
+                        className="pointer-events-none absolute inset-x-0 bottom-0 h-[58%] bg-gradient-to-t from-black/90 via-black/48 to-transparent"
                       />
                       <a
                         href={`/work/${project.slug}`}
                         onClick={(e) => navigateToProject(e, project)}
-                        className={`absolute top-4 left-4 z-10 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-[11px] font-semibold shadow-[3px_3px_0_0_rgba(26,26,26,0.45)] ${pillStyle}`}
+                        className={`absolute top-3.5 left-3.5 z-10 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-mono text-[10px] font-semibold shadow-[3px_3px_0_0_rgba(26,26,26,0.45)] sm:top-4 sm:left-4 sm:px-3.5 sm:text-[11px] ${pillStyle}`}
                       >
                         <span>See It Live ↗</span>
                       </a>
-                      <span className="pointer-events-none absolute top-4 right-4 rounded-full bg-cream/92 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-[0.08em] text-charcoal uppercase">
+                      <span className="pointer-events-none absolute top-3.5 right-3.5 rounded-full bg-cream/92 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-[0.08em] text-charcoal uppercase sm:top-4 sm:right-4">
                         {project.category}
                       </span>
-                      <div className="absolute inset-x-0 bottom-0 z-10 p-5 text-cream">
-                        <h3 className="font-display text-3xl leading-[0.95] text-cream uppercase">
+                      <div className="absolute inset-x-0 bottom-0 z-10 p-4.5 text-cream sm:p-5">
+                        <h3 className="font-display text-[1.75rem] leading-[0.94] text-cream uppercase sm:text-3xl">
                           {project.title}
                         </h3>
-                        <p className="mt-2 line-clamp-2 text-sm leading-snug text-cream/85">
+                        <p className="mt-2 line-clamp-3 text-[13px] leading-snug text-cream/88 sm:line-clamp-2 sm:text-sm">
                           {project.description}
                         </p>
                         <a
                           href={`/work/${project.slug}`}
                           onClick={(e) => navigateToProject(e, project)}
-                          className="mt-3 inline-flex items-center gap-1.5 border-b-2 border-cream pb-0.5 font-mono text-xs font-semibold tracking-[0.06em] text-cream uppercase"
+                          className="mt-3 inline-flex items-center gap-1.5 border-b-2 border-cream pb-0.5 font-mono text-[11px] font-semibold tracking-[0.06em] text-cream uppercase sm:text-xs"
                         >
                           <span>View Project</span>
                           <span aria-hidden="true">↗</span>

@@ -335,16 +335,16 @@ export function HeroRackFocus() {
               </p>
             </div>
 
-            <div className="mt-7 flex flex-wrap items-center gap-4">
+            <div className="mt-6 flex flex-wrap items-center gap-3 sm:mt-7 sm:gap-4">
               <MagneticButton
                 href="/#work"
-                className="border-2 border-charcoal bg-charcoal px-7 py-3.5 font-mono text-xs font-semibold tracking-[0.08em] text-cream uppercase hover:border-orange hover:bg-orange hover:text-black"
+                className="border-2 border-charcoal bg-charcoal px-5 py-3 font-mono text-[11px] font-semibold tracking-[0.08em] text-cream uppercase hover:border-orange hover:bg-orange hover:text-black sm:px-7 sm:py-3.5 sm:text-xs"
               >
                 {SITE_COPY.hero.primaryCta}
               </MagneticButton>
               <MagneticButton
                 href="/#contact"
-                className="border-2 border-charcoal bg-cream px-7 py-3.5 font-mono text-xs font-semibold tracking-[0.08em] text-charcoal uppercase hover:bg-charcoal hover:text-cream"
+                className="border-2 border-charcoal bg-cream px-5 py-3 font-mono text-[11px] font-semibold tracking-[0.08em] text-charcoal uppercase hover:bg-charcoal hover:text-cream sm:px-7 sm:py-3.5 sm:text-xs"
               >
                 {SITE_COPY.hero.secondaryCta}
               </MagneticButton>
@@ -448,7 +448,7 @@ export function HeroRackFocus() {
                   }}
                   className="relative h-full w-full will-change-transform"
                 >
-                  <div className="absolute top-[1%] right-[-1%] aspect-square w-[16%] rotate-[10deg] sm:w-[15%]">
+                  <div className="absolute top-[0%] right-[1%] aspect-square w-[14%] rotate-[10deg] sm:top-[1%] sm:right-[-1%] sm:w-[15%]">
                     <Image
                       src="/hero/hero-play-badge.webp"
                       alt=""

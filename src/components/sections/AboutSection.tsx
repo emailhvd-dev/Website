@@ -90,7 +90,7 @@ export function AboutSection({
       className={`on-dark relative overflow-hidden bg-violet text-cream ${
         nestedInHero
           ? "flex min-h-[100svh] items-center pt-[88px] pb-8"
-          : "hvd-section flex min-h-[calc(100svh-72px)] items-center"
+          : "flex min-h-[calc(100svh-72px)] scroll-mt-[72px] items-center pt-[96px] pb-14 lg:pt-[110px] lg:pb-16"
       }`}
     >
       <div className="hvd-container grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-8">

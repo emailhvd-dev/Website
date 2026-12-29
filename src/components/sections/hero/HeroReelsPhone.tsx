@@ -14,7 +14,7 @@ const REEL_TILES: ReelTile[] = [
   { src: "/hvd/about-hd-2.webp", alt: "Studio camera shoot", hook: "SHOOT" },
   { src: "/work/work-01.webp", alt: "Wedding film direction", hook: "FILMS" },
   { src: "/work/work-02-coffee.webp", alt: "Coffee brand campaign", hook: "BRANDS", accent: "#D85A24" },
-  { src: "/hvd/about-hd-1.webp", alt: "Content planning whiteboard", hook: "STRATEGY" },
+  { src: "/hvd/about-hd-1.webp", alt: "Content planning whiteboard", hook: "PLAN" },
   { src: "/hvd/about-hd-3.webp", alt: "Video timeline editing desk", hook: "EDITS", accent: "#6844B8" },
   { src: "/process/process-3.webp", alt: "Cinema camera setup", hook: "MOTION" },
   { src: "/work/work-03-hd.webp", alt: "Edit suite laptop timeline", hook: "REELS" },
@@ -107,15 +107,15 @@ export function HeroReelsPhone() {
             )}
             <div
               aria-hidden="true"
-              className="absolute inset-x-1 bottom-1 flex items-center gap-1"
+              className="absolute inset-x-0.5 bottom-1 flex items-center gap-0.5 sm:inset-x-1 sm:gap-1"
             >
               <svg
                 viewBox="0 0 10 10"
-                className="h-2 w-2 shrink-0 fill-cream"
+                className="h-1.5 w-1.5 shrink-0 fill-cream sm:h-2 sm:w-2"
               >
                 <path d="M2 1.5l6.5 3.5L2 8.5V1.5z" />
               </svg>
-              <span className="truncate font-display text-[9px] leading-none tracking-wide text-cream uppercase">
+              <span className="truncate font-display text-[7px] leading-none tracking-wide text-cream uppercase sm:text-[9px]">
                 {tile.hook}
               </span>
             </div>

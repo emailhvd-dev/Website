@@ -59,7 +59,7 @@ export function ProcessTimeline() {
       id="process"
       data-header-theme="cobalt"
       aria-labelledby="process-heading"
-      className="hvd-poster-grain relative flex min-h-[100svh] items-center scroll-mt-[72px] bg-cobalt pt-[88px] pb-12 text-cream lg:pt-[84px] lg:pb-8"
+      className="hvd-poster-grain relative flex min-h-[100svh] items-center scroll-mt-[72px] bg-cobalt pt-[92px] pb-12 text-cream lg:pt-[84px] lg:pb-8"
     >
       <div className="hvd-container flex flex-col gap-5 lg:gap-6">
         {/* Compact single-band editorial header */}
@@ -79,11 +79,16 @@ export function ProcessTimeline() {
           </h2>
         </div>
 
-        {/* All 5 stages visible at once: connected storyboard row on desktop, clean grid on tablet, compact stack on mobile */}
+        {/* All 5 stages visible at once: connected vertical rail on mobile, storyboard row on desktop */}
         <ol
           onMouseLeave={() => setFocusedIdx(null)}
-          className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 lg:gap-4 xl:gap-5"
+          className="relative grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 lg:gap-4 xl:gap-5"
         >
+          {/* Vertical dashed orange flow line connecting cards 01 -> 05 on phone */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute top-6 bottom-6 left-[55px] z-0 border-l-2 border-dashed border-orange sm:hidden"
+          />
           {PROCESS_STAGES.map((stage, idx) => {
             const isFocused = focusedIdx === idx;
             const isDimmed = focusedIdx !== null && !isFocused;

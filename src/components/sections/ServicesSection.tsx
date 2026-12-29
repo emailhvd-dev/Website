@@ -35,7 +35,7 @@ export function ServicesSection() {
       id="services"
       data-header-theme="cream"
       aria-labelledby="services-heading"
-      className="relative flex min-h-[100svh] items-center scroll-mt-[72px] bg-cream pt-[82px] pb-10 text-charcoal lg:pt-[80px] lg:pb-6"
+      className="relative flex min-h-[100svh] items-center scroll-mt-[72px] bg-cream pt-[92px] pb-12 text-charcoal lg:pt-[80px] lg:pb-6"
     >
       <div className="hvd-container flex flex-col gap-4 lg:gap-5">
         {/* Compact single-band heading using shared .hvd-display-section scale */}
@@ -112,10 +112,10 @@ export function ServicesSection() {
             role="tabpanel"
             aria-labelledby={`service-tab-${activeService.number}`}
             aria-live="polite"
-            className="flex flex-col justify-between gap-4 lg:col-span-5"
+            className="flex flex-col gap-2.5 lg:col-span-5"
           >
             <div>
-              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl bg-charcoal/5">
+              <div className="relative aspect-[16/9] max-h-[255px] w-full overflow-hidden rounded-xl bg-charcoal/5">
                 <div
                   key={activeService.number}
                   className={`absolute inset-0 ${reduced ? "" : "hvd-page-enter"}`}
@@ -134,7 +134,7 @@ export function ServicesSection() {
                 </div>
               </div>
 
-              <div className="mt-3 flex items-center justify-between border-b border-charcoal/15 pb-2 font-mono text-[11px] font-semibold tracking-[0.08em] text-charcoal/60 uppercase tabular-nums">
+              <div className="mt-2 flex items-center justify-between border-b border-charcoal/15 pb-1.5 font-mono text-[11px] font-semibold tracking-[0.08em] text-charcoal/60 uppercase tabular-nums">
                 <span>Service {activeService.number}</span>
                 <span>
                   {activeService.number} /{" "}
@@ -142,14 +142,14 @@ export function ServicesSection() {
                 </span>
               </div>
 
-              <h3 className="mt-3 font-display text-[clamp(1.85rem,2.6vw,2.5rem)] leading-[0.95] tracking-[-0.01em] text-violet uppercase">
+              <h3 className="mt-2 font-display text-[clamp(1.75rem,2.4vw,2.3rem)] leading-[0.95] tracking-[-0.01em] text-violet uppercase">
                 {activeService.title}
               </h3>
-              <p className="mt-2 max-w-[38ch] text-sm leading-snug font-medium text-charcoal/85 xl:text-base">
+              <p className="mt-1.5 max-w-[38ch] text-sm leading-snug font-medium text-charcoal/85 xl:text-base">
                 {activeService.description}
               </p>
 
-              <ul className="mt-3 grid grid-cols-1 gap-1.5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 xl:gap-x-4">
+              <ul className="mt-2.5 grid grid-cols-1 gap-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 xl:gap-x-4">
                 {activeService.deliverables.map((item) => (
                   <li
                     key={item}
@@ -168,7 +168,7 @@ export function ServicesSection() {
             <div className="pt-1">
               <a
                 href="#contact"
-                className="inline-flex items-center gap-2 rounded-full border-2 border-charcoal bg-charcoal px-6 py-2.5 font-mono text-xs font-semibold tracking-[0.08em] text-cream uppercase transition-colors hover:border-orange hover:bg-orange hover:text-black"
+                className="inline-flex items-center gap-2 rounded-full border-2 border-charcoal bg-charcoal px-6 py-2 font-mono text-xs font-semibold tracking-[0.08em] text-cream uppercase transition-colors hover:border-orange hover:bg-orange hover:text-black"
               >
                 <span>Enquire</span>
                 <span aria-hidden="true">→</span>
@@ -177,8 +177,8 @@ export function ServicesSection() {
           </div>
         </div>
 
-        {/* Mobile / tablet (< lg): inline accordion so content stays directly beneath each tapped row */}
-        <ul className="divide-y divide-charcoal/25 border-b-2 border-charcoal lg:hidden">
+        {/* Mobile / tablet (< lg): tactile neo-brutalist card accordion with image-first open layout */}
+        <ul className="space-y-3 lg:hidden">
           {items.map((service, idx) => {
             const isOpen = mobileOpenIndex === idx;
             const panelId = `service-panel-${service.number}`;
@@ -187,8 +187,10 @@ export function ServicesSection() {
             return (
               <li
                 key={service.number}
-                className={`transition-colors duration-200 ${
-                  isOpen ? "bg-violet text-cream" : "hover:bg-violet hover:text-cream"
+                className={`overflow-hidden rounded-[18px] border-2 border-charcoal transition-all duration-200 ${
+                  isOpen
+                    ? "bg-violet text-cream shadow-[6px_6px_0_0_#1A1A1A]"
+                    : "bg-[#FFF9F0] text-charcoal shadow-[3px_3px_0_0_#1A1A1A]"
                 }`}
               >
                 <button
@@ -197,23 +199,29 @@ export function ServicesSection() {
                   aria-expanded={isOpen}
                   aria-controls={panelId}
                   onClick={() => setMobileOpenIndex(isOpen ? null : idx)}
-                  className="flex min-h-[72px] w-full items-center justify-between gap-4 px-3 py-3 text-left"
+                  className="flex min-h-[64px] w-full items-center justify-between gap-3 px-4 py-3 text-left"
                 >
-                  <div className="flex items-baseline gap-4">
-                    <span className="font-mono text-xs font-medium tracking-[0.08em] opacity-75">
+                  <div className="flex min-w-0 items-center gap-3">
+                    <span
+                      className={`shrink-0 font-mono text-xs font-semibold tracking-[0.08em] tabular-nums ${
+                        isOpen ? "text-cream/85" : "text-orange"
+                      }`}
+                    >
                       {service.number}
                     </span>
-                    <span className="font-display text-2xl leading-[0.95] tracking-[-0.01em] uppercase sm:text-3xl">
+                    <span className="font-display text-[1.28rem] leading-[1.02] tracking-[-0.01em] uppercase sm:text-3xl">
                       {service.title}
                     </span>
                   </div>
 
                   <span
                     aria-hidden="true"
-                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-current"
+                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-current ${
+                      isOpen ? "bg-cream text-violet" : ""
+                    }`}
                   >
                     <span
-                      className={`inline-block font-mono text-lg leading-none transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                      className={`inline-block font-mono text-base font-bold leading-none transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                         isOpen ? "rotate-45" : "rotate-0"
                       }`}
                     >
@@ -230,34 +238,8 @@ export function ServicesSection() {
                   className="hvd-accordion-body"
                 >
                   <div className="hvd-accordion-inner">
-                    <div className="grid grid-cols-1 gap-4 px-3 pt-1 pb-5 sm:grid-cols-12 sm:items-center">
-                      <div className="space-y-3 sm:col-span-7">
-                        <p className="text-sm leading-relaxed font-medium opacity-95">
-                          {service.description}
-                        </p>
-                        <ul className="space-y-1.5">
-                          {service.deliverables.map((item) => (
-                            <li
-                              key={item}
-                              className="flex items-center gap-2 font-mono text-[11px] opacity-90"
-                            >
-                              <span
-                                aria-hidden="true"
-                                className="h-1.5 w-1.5 shrink-0 rounded-full bg-orange"
-                              />
-                              <span>{item}</span>
-                            </li>
-                          ))}
-                        </ul>
-                        <a
-                          href="#contact"
-                          className="inline-flex items-center rounded-full border-2 border-current px-4 py-2 font-mono text-[11px] font-semibold tracking-[0.08em] uppercase"
-                        >
-                          Enquire →
-                        </a>
-                      </div>
-
-                      <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg bg-charcoal/20 sm:col-span-5">
+                    <div className="flex flex-col gap-4 border-t-2 border-charcoal/25 px-4 pt-3.5 pb-4 sm:grid sm:grid-cols-12 sm:items-center">
+                      <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border-2 border-charcoal bg-cream/10 sm:order-2 sm:col-span-5">
                         {service.artKey ? (
                           <ServiceArt kind={service.artKey} />
                         ) : (
@@ -269,6 +251,33 @@ export function ServicesSection() {
                             className="object-cover"
                           />
                         )}
+                      </div>
+
+                      <div className="space-y-3 sm:order-1 sm:col-span-7">
+                        <p className="text-sm leading-snug font-medium text-cream/95">
+                          {service.description}
+                        </p>
+                        <ul className="space-y-1.5">
+                          {service.deliverables.map((item) => (
+                            <li
+                              key={item}
+                              className="flex items-center gap-2 font-mono text-[11px] text-cream/90"
+                            >
+                              <span
+                                aria-hidden="true"
+                                className="h-1.5 w-1.5 shrink-0 rounded-full bg-orange"
+                              />
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                        <a
+                          href="#contact"
+                          className="inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-charcoal bg-cream px-5 py-2.5 font-mono text-xs font-semibold tracking-[0.08em] text-charcoal uppercase shadow-[3px_3px_0_0_#1A1A1A] sm:w-auto"
+                        >
+                          <span>Enquire</span>
+                          <span aria-hidden="true">→</span>
+                        </a>
                       </div>
                     </div>
                   </div>
