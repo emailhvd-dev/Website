@@ -139,17 +139,17 @@ export async function POST(req: Request) {
     );
   }
 
-  const apiKey = process.env.RESEND_API_KEY;
-  const recipient = process.env.ENQUIRY_TO;
+  const apiKey = process.env.RESEND_API_KEY?.trim();
+  const recipient = process.env.ENQUIRY_TO?.trim() || "email.hvd@gmail.com";
   const fromAddress =
     process.env.ENQUIRY_FROM?.trim() || "HVD Website <onboarding@resend.dev>";
 
-  if (!apiKey || !recipient) {
+  if (!apiKey) {
     return NextResponse.json(
       {
         ok: false,
         error:
-          "Enquiry delivery is not configured yet. Please reach out on Instagram @user.hvd in the meantime.",
+          "Enquiry delivery is not configured yet. Please email email.hvd@gmail.com or reach out on Instagram @user.hvd in the meantime.",
       },
       { status: 503 }
     );
