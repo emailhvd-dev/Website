@@ -6,11 +6,12 @@ import { MenuOverlay } from "@/components/ui/MenuOverlay";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { SITE_COPY } from "@/content/site";
 
-type HeaderTheme = "cream" | "violet" | "orange" | "cobalt" | "charcoal";
+type HeaderTheme = "cream" | "violet" | "teal" | "orange" | "cobalt" | "charcoal";
 
 const THEME_CLASSES: Record<HeaderTheme, string> = {
   cream: "bg-cream text-charcoal border-charcoal/12",
   violet: "bg-violet text-cream border-cream/20",
+  teal: "bg-teal text-cream border-cream/20",
   orange: "bg-orange text-black border-black/15",
   cobalt: "bg-cobalt text-cream border-cream/20",
   charcoal: "bg-charcoal text-cream border-cream/20",
@@ -19,6 +20,7 @@ const THEME_CLASSES: Record<HeaderTheme, string> = {
 const CTA_CLASSES: Record<HeaderTheme, string> = {
   cream: "border-charcoal bg-charcoal text-cream hover:bg-orange hover:border-orange hover:text-black",
   violet: "border-cream bg-cream text-violet hover:bg-charcoal hover:border-charcoal hover:text-cream",
+  teal: "border-cream bg-cream text-teal hover:bg-orange hover:border-orange hover:text-black",
   orange: "border-black bg-black text-cream hover:bg-cream hover:border-black hover:text-black",
   cobalt: "border-cream bg-cream text-cobalt hover:bg-orange hover:border-orange hover:text-black",
   charcoal: "border-cream bg-cream text-charcoal hover:bg-orange hover:border-orange hover:text-black",

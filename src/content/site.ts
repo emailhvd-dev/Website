@@ -47,6 +47,10 @@ export interface FeedbackItem {
   quote: string;
   author: string;
   company: string;
+  instagramUrl: string;
+  initials: string;
+  accentClass: string;
+  avatar?: string; // Set to "/clients/<handle>.jpg" once real Instagram pfp files are placed in public/clients/
 }
 
 export const BRAND_COLORS: Record<
@@ -290,11 +294,101 @@ export const SITE_COPY = {
       },
     ] satisfies FounderProfile[],
   },
-  // Hidden until real approved client quotes exist
+  // Real approved client quotes with verified Instagram handles.
+  // Drop real Instagram profile photos into public/clients/<id>.jpg and set `avatar` to display them.
   feedback: {
-    eyebrow: "Feedback",
+    eyebrow: "Our Clients & Feedback",
     heading: "Don’t just take our word for it.",
-    items: [] as FeedbackItem[],
+    items: [
+      {
+        id: "powerduo_20s",
+        quote:
+          "We often have last-minute video requirements because of our busy schedules. Even when I send him the footage just five hours before the deadline, he delivers on time without compromising the quality. His edits rarely need any changes, and that's what I really appreciate about working with him.",
+        author: "@powerduo_20s",
+        company: "",
+        instagramUrl: "https://www.instagram.com/powerduo_20s/",
+        initials: "PD",
+        accentClass: "bg-orange text-black",
+        avatar: "",
+      },
+      {
+        id: "keerti.purswani",
+        quote:
+          "Harsh did a great job editing podcast videos for my YouTube channel. He also edited reels for my vlogs, and I’m really happy with his work.",
+        author: "@keerti.purswani",
+        company: "",
+        instagramUrl: "https://www.instagram.com/keerti.purswani/?hl=en",
+        initials: "KP",
+        accentClass: "bg-violet text-cream",
+        avatar: "",
+      },
+      {
+        id: "sejcurates",
+        quote:
+          "Really happy with the way my reels turned out. Communication was smooth, and he was always open to feedback and making changes without any hesitation. Had a great experience working with him!",
+        author: "@sejcurates",
+        company: "",
+        instagramUrl: "https://www.instagram.com/sejcurates",
+        initials: "SC",
+        accentClass: "bg-cobalt text-cream",
+        avatar: "",
+      },
+      {
+        id: "happilyeverafter.reels",
+        quote:
+          "We've worked together on four wedding events, and every client had the same feedback – Harsh was amazing at his work. He puts his heart into every project, brings great energy and creative ideas, and gives his best in both video shooting and editing. It's always a pleasure working with him.",
+        author: "@happilyeverafter.reels",
+        company: "",
+        instagramUrl: "https://www.instagram.com/happilyeverafter.reels/",
+        initials: "HE",
+        accentClass: "bg-charcoal text-cream",
+        avatar: "",
+      },
+      {
+        id: "pawanraikwar",
+        quote:
+          "Worked with Harsh on one event, and what I loved most was his friendly nature. It honestly felt like we had known each other for years. Even though he was shooting on an iPhone, his skills were impressive. He captured every moment from different angles, just like a professional cameraman. Really enjoyed working with him!",
+        author: "@pawanraikwar",
+        company: "",
+        instagramUrl: "https://www.instagram.com/pawanraikwar/",
+        initials: "PR",
+        accentClass: "bg-teal text-cream",
+        avatar: "",
+      },
+      {
+        id: "kopaldhariwal",
+        quote:
+          "During his eight months at The Wild Sheep, Harsh handled video editing, graphic designing, content planning and video shoots. Not once did he disappoint me throughout this journey. He consistently gave his best, and I was always happy with his work, dedication and creativity.",
+        author: "@kopaldhariwal",
+        company: "The Wild Sheep",
+        instagramUrl: "https://www.instagram.com/kopaldhariwal/",
+        initials: "KD",
+        accentClass: "bg-orange text-black",
+        avatar: "",
+      },
+      {
+        id: "physionation_drdimpy",
+        quote:
+          "When I first spoke to him, I wasn't sure if he had experience creating content for the healthcare field. But what impressed me was how quickly he understood my requirements and came up with relevant ideas. He did a great job shooting and editing my physiotherapy videos, and I was really happy with the results.",
+        author: "@physionation_drdimpy",
+        company: "",
+        instagramUrl: "https://www.instagram.com/physionation_drdimpy/",
+        initials: "DD",
+        accentClass: "bg-violet text-cream",
+        avatar: "",
+      },
+      {
+        id: "riyaelity",
+        quote:
+          "He worked with us as a freelancer and edited one of my podcast videos, which reached 1 million views. I'm really happy with his work and have already recommended him to my connections. If you're reading this and looking for a video editor, I'd definitely recommend him!",
+        author: "@riyaelity",
+        company: "",
+        instagramUrl: "https://www.instagram.com/riyaelity/",
+        initials: "RE",
+        accentClass: "bg-cobalt text-cream",
+        avatar: "",
+      },
+    ] satisfies FeedbackItem[],
   },
   contact: {
     eyebrow: "Contact",

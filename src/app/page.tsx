@@ -14,6 +14,8 @@ export default function HomePage() {
       <main id="main-content" className="hvd-main-sheet bg-cream">
         {/* Showpiece 1 (Hero: Rack Focus) pins on desktop and opens About via circular clip-path wipe from lens centre */}
         <HeroRackFocus />
+        {/* Real client feedback & Instagram handles right before Selected Work */}
+        <FeedbackSection />
         {/* Showpiece 2 (Work Grid: Hover to Focus) */}
         <WorkGrid />
         {/* Showpiece 3 (Process: The Edit Timeline) */}
@@ -22,7 +24,6 @@ export default function HomePage() {
         <ServicesSection />
         <ClientsSection />
         <FoundersSection />
-        <FeedbackSection />
         <ContactSection />
       </main>
       <SiteFooter />

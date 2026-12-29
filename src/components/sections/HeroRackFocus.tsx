@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SITE_COPY } from "@/content/site";
 import { MagneticButton } from "@/components/ui/MagneticButton";
+import { ClientAvatar } from "@/components/ui/ClientAvatar";
 import { AboutSection } from "@/components/sections/AboutSection";
 import {
   HeroSocialBackScraps,
@@ -349,6 +350,47 @@ export function HeroRackFocus() {
                 {SITE_COPY.hero.secondaryCta}
               </MagneticButton>
             </div>
+
+            {/* Trusted by + circular client avatar stack (links to #feedback) */}
+            {SITE_COPY.feedback.items.length > 0 && (
+              <a
+                href="#feedback"
+                className="group mt-5 inline-flex flex-wrap items-center gap-3 rounded-full py-1 transition-opacity hover:opacity-85 sm:mt-6"
+              >
+                <div className="flex items-center">
+                  {SITE_COPY.feedback.items.map((client, idx) => (
+                    <span
+                      key={client.id}
+                      style={{ zIndex: SITE_COPY.feedback.items.length - idx }}
+                      className={`inline-flex transition-transform duration-200 group-hover:translate-x-[1px] ${
+                        idx > 0 ? "-ml-2.5" : ""
+                      }`}
+                    >
+                      <ClientAvatar
+                        name={client.author}
+                        initials={client.initials}
+                        avatar={client.avatar}
+                        accentClass={client.accentClass}
+                        sizeClass="h-8 w-8 text-[11px] sm:h-9 sm:w-9 sm:text-xs"
+                        ringClass="border-2 border-cream shadow-[0_2px_6px_rgba(26,26,26,0.18)]"
+                      />
+                    </span>
+                  ))}
+                </div>
+
+                <div className="leading-tight">
+                  <p className="font-mono text-[10px] font-semibold tracking-[0.08em] text-charcoal/70 uppercase">
+                    Trusted by
+                  </p>
+                  <p className="font-sans text-xs font-semibold text-charcoal sm:text-sm">
+                    {SITE_COPY.feedback.items.length} creators &amp; brands{" "}
+                    <span aria-hidden="true" className="text-orange">
+                      ↓
+                    </span>
+                  </p>
+                </div>
+              </a>
+            )}
           </div>
 
           {/* Right columns 7–12: Social-Media-Main 2.5D Collage Stage */}

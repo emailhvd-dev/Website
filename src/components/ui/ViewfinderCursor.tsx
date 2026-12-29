@@ -141,7 +141,7 @@ export function ViewfinderCursor() {
       className="group pointer-events-none fixed top-0 left-0 z-[90] flex h-[72px] w-[72px] items-center justify-center opacity-100 transition-opacity duration-200 will-change-transform"
     >
       {/* 10 px center dot — adapts colour so it never camouflages against orange/dark sections */}
-      <span className="h-[10px] w-[10px] rounded-full bg-orange transition-[transform,background-color,box-shadow] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-data-[mode=PLAY]:scale-0 group-data-[mode=VIEW]:scale-0 group-data-[theme=cobalt]:ring-2 group-data-[theme=cobalt]:ring-cream/90 group-data-[theme=orange]:bg-charcoal group-data-[theme=orange]:ring-2 group-data-[theme=orange]:ring-cream/90 group-data-[theme=violet]:ring-2 group-data-[theme=violet]:ring-cream/90" />
+      <span className="h-[10px] w-[10px] rounded-full bg-orange transition-[transform,background-color,box-shadow] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-data-[mode=PLAY]:scale-0 group-data-[mode=VIEW]:scale-0 group-data-[theme=cobalt]:ring-2 group-data-[theme=cobalt]:ring-cream/90 group-data-[theme=orange]:bg-charcoal group-data-[theme=orange]:ring-2 group-data-[theme=orange]:ring-cream/90 group-data-[theme=teal]:ring-2 group-data-[theme=teal]:ring-cream/90 group-data-[theme=violet]:ring-2 group-data-[theme=violet]:ring-cream/90" />
 
       {/* 72 px corner brackets over media */}
       <span className="absolute inset-0 scale-50 opacity-0 transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-data-[mode=PLAY]:scale-100 group-data-[mode=PLAY]:opacity-100 group-data-[mode=VIEW]:scale-100 group-data-[mode=VIEW]:opacity-100">
