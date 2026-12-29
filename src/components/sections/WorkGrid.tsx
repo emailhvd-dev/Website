@@ -472,14 +472,14 @@ export function WorkGrid() {
                 </h2>
               </div>
 
-              {/* 3D excited reaction sticker tucked cleanly into the open space beside the heading */}
-              <div className="relative aspect-[460/700] h-[112px] shrink-0 sm:h-[135px] lg:mb-2 lg:h-[clamp(145px,24vh,210px)]">
+              {/* 3D excited reaction sticker sized bold beside the heading */}
+              <div className="relative aspect-[460/700] h-[160px] shrink-0 sm:h-[190px] lg:-mr-2 lg:mb-1 lg:h-[clamp(190px,32vh,265px)]">
                 <Image
                   src="/3d/work-3d.webp"
                   alt="Harshvardhan reacting excitedly to HVD work"
                   fill
-                  sizes="(max-width: 1024px) 100px, 150px"
-                  className="object-contain object-bottom drop-shadow-[0_12px_18px_rgba(26,26,26,0.24)]"
+                  sizes="(max-width: 1024px) 130px, 190px"
+                  className="object-contain object-bottom drop-shadow-[0_14px_22px_rgba(26,26,26,0.26)]"
                 />
               </div>
             </div>

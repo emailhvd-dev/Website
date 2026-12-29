@@ -117,20 +117,6 @@ export const PROJECTS: Project[] = [
     deliverables: [],
     results: "",
   },
-  {
-    slug: "digital-experiences",
-    title: "Digital Experiences",
-    category: "Digital",
-    tag: "Web",
-    description:
-      "Fast, art-directed websites designed to showcase craft and bring qualified enquiries.",
-    thumbnail: "/work/work-04-hd.webp",
-    video: "",
-    objective: "",
-    approach: "",
-    deliverables: [],
-    results: "",
-  },
 ];
 
 export function getProjectBySlug(slug: string): Project | undefined {

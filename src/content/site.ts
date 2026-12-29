@@ -101,7 +101,7 @@ export const SITE_COPY = {
   work: {
     eyebrow: "Selected Work",
     heading: "Less talk. More work.",
-    filters: ["All", "Video", "Social", "Digital"] as const,
+    filters: ["All", "Video", "Social"] as const,
   },
   process: {
     eyebrow: "Process",

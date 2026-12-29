@@ -59,9 +59,9 @@ export function ProcessTimeline() {
       id="process"
       data-header-theme="cobalt"
       aria-labelledby="process-heading"
-      className="hvd-poster-grain relative flex min-h-[100svh] items-center scroll-mt-[72px] bg-cobalt pt-[92px] pb-12 text-cream lg:pt-[84px] lg:pb-8"
+      className="hvd-poster-grain relative flex min-h-[100svh] items-center scroll-mt-[72px] bg-cobalt pt-[88px] pb-12 text-cream lg:pt-[76px] lg:pb-6"
     >
-      <div className="hvd-container flex flex-col gap-5 lg:gap-6">
+      <div className="hvd-container flex flex-col gap-4 lg:gap-4">
         {/* Compact single-band editorial header + 3D Method whiteboard sticker */}
         <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
           <div className="min-w-0 flex flex-col gap-2">
@@ -80,13 +80,13 @@ export function ProcessTimeline() {
             </h2>
           </div>
 
-          <div className="relative mx-auto -mb-2 aspect-[667/760] h-[155px] shrink-0 lg:mx-0 lg:-mb-3 lg:h-[clamp(145px,22vh,195px)]">
+          <div className="relative mx-auto -mb-2 aspect-[667/760] h-[215px] shrink-0 sm:h-[245px] lg:mx-0 lg:-mb-4 lg:h-[clamp(215px,31vh,285px)]">
             <Image
               src="/3d/process-3d.webp"
               alt="Harshvardhan presenting the HVD method whiteboard"
               fill
-              sizes="(max-width: 1024px) 140px, 180px"
-              className="object-contain object-bottom drop-shadow-[0_14px_20px_rgba(26,26,26,0.34)]"
+              sizes="(max-width: 1024px) 220px, 260px"
+              className="object-contain object-bottom drop-shadow-[0_16px_24px_rgba(26,26,26,0.36)]"
             />
           </div>
         </div>

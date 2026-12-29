@@ -124,15 +124,15 @@ export function AboutSection({
             ))}
           </p>
 
-          {/* 3D thinking sticker filling the lower-left gap cleanly */}
-          <div className="mt-6 flex justify-center lg:mt-4 lg:justify-start">
-            <div className="relative aspect-[487/760] h-[190px] sm:h-[210px] lg:h-[clamp(165px,28vh,250px)]">
+          {/* 3D thinking sticker filling the lower-left gap boldly */}
+          <div className="mt-4 flex justify-center lg:mt-2 lg:justify-start">
+            <div className="relative aspect-[487/760] h-[235px] sm:h-[265px] lg:h-[clamp(220px,36vh,330px)]">
               <Image
                 src="/3d/about-3d.webp"
                 alt="Harshvardhan thinking about why HVD exists"
                 fill
-                sizes="(max-width: 1024px) 160px, 180px"
-                className="object-contain object-bottom drop-shadow-[0_14px_22px_rgba(26,26,26,0.34)]"
+                sizes="(max-width: 1024px) 180px, 240px"
+                className="object-contain object-bottom drop-shadow-[0_16px_26px_rgba(26,26,26,0.36)]"
               />
             </div>
           </div>

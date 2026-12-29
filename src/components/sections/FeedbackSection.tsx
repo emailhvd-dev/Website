@@ -152,13 +152,13 @@ export function FeedbackSection() {
           </div>
 
           {/* 3D sticker grinning and pointing straight down at the review cards */}
-          <div className="relative mx-auto -mb-5 aspect-[507/760] h-[195px] shrink-0 lg:mx-0 lg:-mb-9 lg:mr-4 lg:h-[clamp(200px,30vh,255px)]">
+          <div className="relative z-10 mx-auto -mb-6 aspect-[507/760] h-[250px] shrink-0 sm:h-[280px] lg:mx-0 lg:mr-2 lg:-mb-12 lg:h-[clamp(260px,38vh,350px)]">
             <Image
               src="/3d/feedback-3d.webp"
               alt="Harshvardhan pointing down to client reviews"
               fill
-              sizes="(max-width: 1024px) 140px, 190px"
-              className="object-contain object-bottom drop-shadow-[0_14px_22px_rgba(26,26,26,0.34)]"
+              sizes="(max-width: 1024px) 200px, 250px"
+              className="object-contain object-bottom drop-shadow-[0_16px_26px_rgba(26,26,26,0.36)]"
             />
           </div>
         </div>
