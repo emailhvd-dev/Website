@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { SITE_COPY } from "@/content/site";
 
 export function SiteFooter() {
@@ -75,13 +76,14 @@ export function SiteFooter() {
         </div>
 
         <div className="pt-8">
-          <p
-            aria-label="HVD"
-            className="select-none font-display text-[clamp(6rem,24vw,20rem)] leading-[0.84] tracking-[-0.03em] text-cream uppercase"
-          >
-            HVD
-          </p>
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] tracking-[0.08em] text-cream/65 uppercase">
+          <Image
+            src="/hvd-logo-black.png"
+            alt="HVD"
+            width={960}
+            height={379}
+            className="h-auto w-full max-w-[820px] select-none object-contain brightness-0 invert opacity-95"
+          />
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] tracking-[0.08em] text-cream/65 uppercase">
             <span>© {new Date().getFullYear()} HVD</span>
             <span>{SITE_COPY.contact.location}</span>
           </div>

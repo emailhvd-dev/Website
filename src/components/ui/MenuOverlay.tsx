@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { SITE_COPY } from "@/content/site";
 import { TIMING } from "@/lib/motion";
 import { usePrefersReducedMotion } from "@/lib/useMedia";
@@ -106,9 +107,13 @@ export function MenuOverlay({
           open ? "opacity-100 delay-200" : "opacity-0"
         }`}
       >
-        <span className="font-display text-2xl tracking-tight text-cream uppercase">
-          HVD
-        </span>
+        <Image
+          src="/hvd-logo-black.png"
+          alt="HVD"
+          width={960}
+          height={379}
+          className="h-[26px] w-auto object-contain brightness-0 invert sm:h-[28px]"
+        />
         <button
           ref={closeBtnRef}
           type="button"

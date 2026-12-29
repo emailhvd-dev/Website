@@ -37,7 +37,7 @@ const caveat = Caveat({
 export const metadata: Metadata = {
   title: "HVD — Boring is cancelled.",
   description:
-    "Strategy. Content. Design. Digital chaos. Draft website for HVD creative studio.",
+    "Strategy. Content. Design. Digital chaos. Creative studio based in Jaipur, India.",
 };
 
 export default function RootLayout({

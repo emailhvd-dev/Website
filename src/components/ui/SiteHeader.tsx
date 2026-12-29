@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { MenuOverlay } from "@/components/ui/MenuOverlay";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { SITE_COPY } from "@/content/site";
@@ -76,9 +77,20 @@ export function SiteHeader() {
           <Link
             href="/"
             aria-label="HVD home"
-            className="inline-flex shrink-0 items-center font-display text-2xl leading-none tracking-tight uppercase transition-opacity hover:opacity-75"
+            className="inline-flex shrink-0 items-center transition-opacity hover:opacity-75"
           >
-            HVD
+            <Image
+              src="/hvd-logo-black.png"
+              alt="HVD"
+              width={960}
+              height={379}
+              priority
+              className={`h-[26px] w-auto object-contain transition-[filter] duration-200 sm:h-[28px] ${
+                theme === "cream" || theme === "orange"
+                  ? "brightness-0"
+                  : "brightness-0 invert"
+              }`}
+            />
           </Link>
 
           {/* Desktop navigation (all 4 links + pill Start a project button) */}
