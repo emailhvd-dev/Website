@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import gsap from "gsap";
@@ -413,8 +414,6 @@ export function WorkGrid() {
     }
   };
 
-  const formatNum = (n: number) => String(n).padStart(2, "0");
-
   return (
     <section
       ref={sectionRef}
@@ -424,18 +423,6 @@ export function WorkGrid() {
       onKeyDown={handleKeyDown}
       className="relative flex min-h-[100svh] items-center overflow-hidden scroll-mt-[72px] bg-cream pt-[88px] pb-10 text-charcoal lg:h-[100svh] lg:min-h-[600px] lg:pt-[76px] lg:pb-6"
     >
-      {/* Decorative right-edge brand color dot stack */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-24 right-5 hidden flex-col gap-2.5 xl:flex"
-      >
-        <span className="h-4 w-4 rounded-full bg-orange" />
-        <span className="h-4 w-4 rounded-full bg-violet" />
-        <span className="h-4 w-4 rounded-full bg-charcoal" />
-        <span className="h-4 w-4 rounded-full bg-teal" />
-        <span className="h-4 w-4 rounded-full bg-cobalt" />
-      </div>
-
       <div className="hvd-container">
         <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8">
           {/* Left column (cols 1–4): Stacked Display Title + 3D reaction sticker filling the open gap */}
@@ -488,11 +475,18 @@ export function WorkGrid() {
               A glance at the campaigns, reels and builds we’ve shaped to stand out.
             </p>
 
+            {/* Yellow marker highlighter milestone strip */}
+            <p className="mt-3 -rotate-[1deg] origin-left">
+              <span className="inline box-decoration-clone rounded-[3px] bg-[#FFE14D] px-2.5 py-1 font-mono text-[11px] font-bold tracking-[0.03em] text-charcoal shadow-[2px_2px_0_rgba(26,26,26,0.16)] sm:text-xs">
+                800+ projects. 200+ creators. Still rolling.
+              </span>
+            </p>
+
             {/* Overlapping circular thumbnail selector */}
             <div
               role="tablist"
               aria-label="Select featured project"
-              className="mt-4 flex items-center"
+              className="mt-3.5 flex items-center"
             >
               {visibleProjects.map((project, idx) => {
                 const isActive = idx === safeActive;
@@ -523,38 +517,6 @@ export function WorkGrid() {
                   </button>
                 );
               })}
-            </div>
-
-            {/* 01 / 04 counter + prev/next controls */}
-            <div className="mt-3.5 flex items-center gap-4">
-              <p className="font-mono text-sm font-semibold tracking-[0.06em] tabular-nums">
-                <span className="text-orange">{formatNum(safeActive + 1)}</span>
-                <span className="text-charcoal/55">
-                  {" "}
-                  / {formatNum(count)}
-                </span>
-              </p>
-
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => jumpToCard(safeActive - 1)}
-                  disabled={safeActive === 0}
-                  aria-label="Previous project"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border-2 border-charcoal bg-cream font-mono text-sm text-charcoal transition-colors hover:bg-charcoal hover:text-cream disabled:opacity-35"
-                >
-                  ←
-                </button>
-                <button
-                  type="button"
-                  onClick={() => jumpToCard(safeActive + 1)}
-                  disabled={safeActive >= count - 1}
-                  aria-label="Next project"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border-2 border-charcoal bg-cream font-mono text-sm text-charcoal transition-colors hover:bg-charcoal hover:text-cream disabled:opacity-35"
-                >
-                  →
-                </button>
-              </div>
             </div>
 
             {/* Compact category filter pills (always visible above fold!) */}
@@ -817,55 +779,48 @@ export function WorkGrid() {
         </div>
       </div>
 
-      {/* Inline 9:16 Reel Player Modal — watch any project straight from #work */}
-      {playingProject?.driveId && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={playingProject.title}
-          onClick={() => setPlayingProject(null)}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/82 p-4 backdrop-blur-sm"
-        >
+      {/* Inline 9:16 Reel Player Modal — portaled to body so GSAP pins & header never clip it */}
+      {playingProject?.driveId &&
+        typeof document !== "undefined" &&
+        createPortal(
           <div
-            onClick={(e) => e.stopPropagation()}
-            className="flex w-full max-w-[420px] flex-col overflow-hidden rounded-[22px] border-2 border-cream bg-charcoal shadow-[0_24px_60px_rgba(0,0,0,0.55)]"
+            role="dialog"
+            aria-modal="true"
+            aria-label={playingProject.title}
+            onClick={() => setPlayingProject(null)}
+            className="fixed inset-0 z-[120] flex cursor-auto items-center justify-center bg-black/84 p-4 backdrop-blur-sm"
           >
-            <div className="flex items-center justify-between gap-3 border-b border-cream/20 px-4 py-3 text-cream">
-              <div className="min-w-0">
-                <p className="truncate font-display text-xl leading-none uppercase">
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="flex max-h-[calc(100svh-32px)] w-full max-w-[min(92vw,calc((100svh-120px)*0.5625))] flex-col overflow-hidden rounded-[22px] border-2 border-cream bg-charcoal shadow-[0_24px_60px_rgba(0,0,0,0.6)]"
+            >
+              <div className="flex shrink-0 items-center justify-between gap-3 border-b border-cream/20 px-4 py-3 text-cream">
+                <p className="min-w-0 truncate font-display text-lg leading-none uppercase sm:text-xl">
                   {playingProject.title}
                 </p>
-                <a
-                  href={`https://drive.google.com/file/d/${playingProject.driveId}/view`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-mono text-[10px] tracking-[0.08em] text-orange uppercase hover:underline"
+                <button
+                  type="button"
+                  onClick={() => setPlayingProject(null)}
+                  aria-label="Close video player"
+                  className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-cream font-mono text-sm font-bold text-cream transition-colors hover:bg-cream hover:text-charcoal"
                 >
-                  Open in Drive ↗
-                </a>
+                  ×
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={() => setPlayingProject(null)}
-                aria-label="Close video player"
-                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-cream font-mono text-sm font-bold text-cream hover:bg-cream hover:text-charcoal"
-              >
-                ×
-              </button>
-            </div>
 
-            <div className="relative aspect-[9/16] max-h-[78vh] w-full bg-black">
-              <iframe
-                src={`https://drive.google.com/file/d/${playingProject.driveId}/preview`}
-                title={playingProject.title}
-                allow="autoplay; fullscreen"
-                allowFullScreen
-                className="h-full w-full border-0"
-              />
+              <div className="relative aspect-[9/16] w-full flex-1 overflow-hidden rounded-b-[20px] bg-black">
+                <iframe
+                  src={`https://drive.google.com/file/d/${playingProject.driveId}/preview`}
+                  title={playingProject.title}
+                  allow="autoplay; fullscreen"
+                  allowFullScreen
+                  className="h-full w-full border-0"
+                />
+              </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </section>
   );
 }

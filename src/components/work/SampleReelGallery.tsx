@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import type { ProjectSample } from "@/content/projects";
 
@@ -81,54 +82,47 @@ export function SampleReelGallery({ samples }: SampleReelGalleryProps) {
         ))}
       </div>
 
-      {active && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={active.title}
-          onClick={() => setActive(null)}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/82 p-4 backdrop-blur-sm"
-        >
+      {active &&
+        typeof document !== "undefined" &&
+        createPortal(
           <div
-            onClick={(e) => e.stopPropagation()}
-            className="flex w-full max-w-[420px] flex-col overflow-hidden rounded-[22px] border-2 border-cream bg-charcoal shadow-[0_24px_60px_rgba(0,0,0,0.55)]"
+            role="dialog"
+            aria-modal="true"
+            aria-label={active.title}
+            onClick={() => setActive(null)}
+            className="fixed inset-0 z-[120] flex cursor-auto items-center justify-center bg-black/84 p-4 backdrop-blur-sm"
           >
-            <div className="flex items-center justify-between border-b border-cream/20 px-4 py-3 text-cream">
-              <div className="min-w-0">
-                <p className="truncate font-display text-xl leading-none uppercase">
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="flex max-h-[calc(100svh-32px)] w-full max-w-[min(92vw,calc((100svh-120px)*0.5625))] flex-col overflow-hidden rounded-[22px] border-2 border-cream bg-charcoal shadow-[0_24px_60px_rgba(0,0,0,0.6)]"
+            >
+              <div className="flex shrink-0 items-center justify-between gap-3 border-b border-cream/20 px-4 py-3 text-cream">
+                <p className="min-w-0 truncate font-display text-lg leading-none uppercase sm:text-xl">
                   {active.title}
                 </p>
-                <a
-                  href={`https://drive.google.com/file/d/${active.driveId}/view`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-mono text-[10px] tracking-[0.08em] text-orange uppercase hover:underline"
+                <button
+                  type="button"
+                  onClick={() => setActive(null)}
+                  aria-label="Close video player"
+                  className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-cream font-mono text-sm font-bold text-cream transition-colors hover:bg-cream hover:text-charcoal"
                 >
-                  Open in Drive ↗
-                </a>
+                  ×
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={() => setActive(null)}
-                aria-label="Close video player"
-                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-cream font-mono text-sm font-bold text-cream hover:bg-cream hover:text-charcoal"
-              >
-                ×
-              </button>
-            </div>
 
-            <div className="relative aspect-[9/16] max-h-[78vh] w-full bg-black">
-              <iframe
-                src={`https://drive.google.com/file/d/${active.driveId}/preview`}
-                title={active.title}
-                allow="autoplay; fullscreen"
-                allowFullScreen
-                className="h-full w-full border-0"
-              />
+              <div className="relative aspect-[9/16] w-full flex-1 overflow-hidden rounded-b-[20px] bg-black">
+                <iframe
+                  src={`https://drive.google.com/file/d/${active.driveId}/preview`}
+                  title={active.title}
+                  allow="autoplay; fullscreen"
+                  allowFullScreen
+                  className="h-full w-full border-0"
+                />
+              </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </section>
   );
 }

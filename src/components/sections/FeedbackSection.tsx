@@ -145,8 +145,8 @@ export function FeedbackSection() {
                   </a>
                 ))}
               </div>
-              <span className="font-mono text-[11px] font-semibold tracking-[0.08em] text-cream/85 uppercase tabular-nums">
-                {String(items.length).padStart(2, "0")} verified reviews
+              <span className="font-mono text-[11px] font-semibold tracking-[0.08em] text-cream/85 uppercase">
+                Trusted by 200+ creators
               </span>
             </div>
           </div>

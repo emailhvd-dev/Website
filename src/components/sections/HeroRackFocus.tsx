@@ -414,7 +414,7 @@ export function HeroRackFocus() {
                     Trusted by
                   </p>
                   <p className="font-sans text-xs font-semibold text-charcoal sm:text-sm">
-                    {SITE_COPY.feedback.items.length} creators &amp; brands{" "}
+                    200+ creators{" "}
                     <span aria-hidden="true" className="text-orange">
                       ↓
                     </span>

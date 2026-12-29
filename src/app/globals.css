@@ -64,6 +64,15 @@ body {
   body.hvd-custom-cursor [role="button"] {
     cursor: none;
   }
+
+  /* Restore native cursor cleanly inside video modals & overlays above the custom dot */
+  body.hvd-custom-cursor [role="dialog"] {
+    cursor: auto;
+  }
+  body.hvd-custom-cursor [role="dialog"] a,
+  body.hvd-custom-cursor [role="dialog"] button {
+    cursor: pointer;
+  }
 }
 
 /* Accessible visible focus rings everywhere */
