@@ -404,7 +404,7 @@ export const SITE_COPY = {
     ],
     location: "Jaipur, India / available pan-India",
     instagramHandle: "@user.hvd",
-    instagramUrl: "https://instagram.com/user.hvd",
+    instagramUrl: "https://www.instagram.com/user.hvd/",
   },
   navLinks: [
     { label: "Work", href: "/#work" },

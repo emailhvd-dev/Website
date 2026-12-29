@@ -110,7 +110,7 @@ export function HeroSocialCallouts() {
       {/* Confirmed studio handle pill anchored cleanly along bottom center */}
       <div className="pointer-events-auto absolute -bottom-[1%] left-1/2 -translate-x-1/2">
         <a
-          href="https://instagram.com/user.hvd"
+          href="https://www.instagram.com/user.hvd/"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 rounded-full border-2 border-charcoal bg-cream px-4 py-1 font-mono text-[11px] font-semibold tracking-[0.06em] text-charcoal shadow-[4px_4px_0_0_rgba(26,26,26,0.2)] transition-colors hover:bg-charcoal hover:text-cream"

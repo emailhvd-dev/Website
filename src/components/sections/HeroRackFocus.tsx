@@ -349,6 +349,40 @@ export function HeroRackFocus() {
               >
                 {SITE_COPY.hero.secondaryCta}
               </MagneticButton>
+              <a
+                href={SITE_COPY.contact.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="HVD on Instagram (@user.hvd)"
+                title="Instagram @user.hvd"
+                className="inline-flex h-[42px] w-[42px] shrink-0 items-center justify-center gap-2 rounded-full border-2 border-charcoal bg-cream font-mono text-[11px] font-semibold tracking-[0.08em] text-charcoal uppercase transition-[background-color,color,border-color,transform] duration-200 hover:border-orange hover:bg-orange hover:text-black active:scale-[0.97] sm:h-auto sm:w-auto sm:px-5 sm:py-3.5 sm:text-xs"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  className="h-4 w-4 shrink-0"
+                  fill="none"
+                >
+                  <rect
+                    x="3"
+                    y="3"
+                    width="18"
+                    height="18"
+                    rx="5"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                  />
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="4"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                  />
+                  <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" />
+                </svg>
+                <span className="hidden sm:inline">Instagram</span>
+              </a>
             </div>
 
             {/* Trusted by + circular client avatar stack (links to #feedback) */}
