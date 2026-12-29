@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+build
+.env*.local
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
+public/hero/*-raw.*
+public/process/*-raw.*
+public/work/*-raw.*
+_qa/

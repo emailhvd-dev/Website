@@ -1,0 +1,30 @@
+{
+  "canvas": {
+    "w": 682,
+    "h": 611
+  },
+  "layers": {
+    "harsh": {
+      "file": "/hvd/layers/founder-harsh-final.png",
+      "x": 60,
+      "y": 88,
+      "w": 291,
+      "h": 510,
+      "leftPct": 8.798,
+      "topPct": 14.403,
+      "widthPct": 42.669,
+      "heightPct": 83.47
+    },
+    "pooja": {
+      "file": "/hvd/layers/founder-pooja-final.png",
+      "x": 349,
+      "y": 112,
+      "w": 250,
+      "h": 466,
+      "leftPct": 51.173,
+      "topPct": 18.331,
+      "widthPct": 36.657,
+      "heightPct": 76.268
+    }
+  }
+}

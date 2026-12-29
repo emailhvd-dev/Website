@@ -1,0 +1,405 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-cream: #FFF3E2;
+  --color-orange: #D85A24;
+  --color-violet: #6844B8;
+  --color-teal: #167D68;
+  --color-cobalt: #2859B8;
+  --color-charcoal: #1A1A1A;
+
+  --font-display: var(--font-anton), "Anton", Impact, sans-serif;
+  --font-sans: var(--font-space-grotesk), "Space Grotesk", system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), "IBM Plex Mono", ui-monospace, monospace;
+
+  --ease-main: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-wipe: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+:root {
+  --hvd-cream: #FFF3E2;
+  --hvd-orange: #D85A24;
+  --hvd-violet: #6844B8;
+  --hvd-teal: #167D68;
+  --hvd-cobalt: #2859B8;
+  --hvd-charcoal: #1A1A1A;
+  --ease-main: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-wipe: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+html {
+  background-color: var(--hvd-cream);
+  color: var(--hvd-charcoal);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--hvd-cream);
+  color: var(--hvd-charcoal);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Single shared container & grid alignment across every section */
+.hvd-container {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 5vw, 80px);
+}
+
+.hvd-section {
+  scroll-margin-top: 72px;
+  padding-top: 120px;
+  padding-bottom: 96px;
+}
+
+/* Custom viewfinder cursor active on fine pointers only */
+@media (hover: hover) and (pointer: fine) {
+  body.hvd-custom-cursor,
+  body.hvd-custom-cursor a,
+  body.hvd-custom-cursor button,
+  body.hvd-custom-cursor [role="button"] {
+    cursor: none;
+  }
+}
+
+/* Accessible visible focus rings everywhere */
+:focus-visible {
+  outline: 3px solid var(--hvd-cobalt);
+  outline-offset: 3px;
+}
+
+.on-dark:focus-visible,
+.bg-violet :focus-visible,
+.bg-teal :focus-visible,
+.bg-cobalt :focus-visible,
+.bg-charcoal :focus-visible {
+  outline-color: var(--hvd-cream);
+}
+
+.bg-orange :focus-visible {
+  outline-color: #000000;
+}
+
+/* Exact Design Fix Brief typography scale */
+.hvd-display-hero {
+  font-family: var(--font-display);
+  font-size: clamp(56px, min(10vw, 19vh), 160px);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.hvd-display-section {
+  font-family: var(--font-display);
+  font-size: clamp(48px, min(6vw, 11.2vh), 92px);
+  line-height: 0.94;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.hvd-mono-label {
+  font-family: var(--font-mono);
+  font-size: clamp(0.75rem, 0.85vw, 0.875rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Tactile ripped-paper strip polygon matching HVD editorial posters */
+.hvd-torn-strip {
+  clip-path: polygon(
+    0% 8%, 4% 0%, 14% 4%, 25% 1%, 39% 5%, 52% 0%, 66% 4%, 79% 1%, 91% 5%, 99% 2%,
+    100% 34%, 98% 66%, 100% 94%, 92% 99%, 78% 95%, 64% 100%, 49% 96%, 35% 100%, 20% 95%, 8% 99%, 0% 92%,
+    1.5% 58%, 0% 28%
+  );
+}
+
+/* Subtle matte paper grain texture (pure SVG data URI, zero external request) */
+.hvd-poster-grain {
+  background-image: radial-gradient(rgba(26, 26, 26, 0.06) 1px, transparent 0);
+  background-size: 16px 16px;
+}
+
+/* Hide horizontal scrollbar inside Selected Work portrait carousel */
+.hvd-no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.hvd-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Star SVG slow spin (20s per turn), paused under reduced motion */
+@keyframes hvd-spin-20s {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hvd-star-spin {
+  animation: hvd-spin-20s 20s linear infinite;
+}
+
+/* Marquee slow opposite drift for Clients (when approved) */
+@keyframes hvd-marquee-left {
+  from {
+    transform: translateX(0%);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes hvd-marquee-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0%);
+  }
+}
+
+.hvd-marquee-left {
+  animation: hvd-marquee-left 36s linear infinite;
+}
+
+.hvd-marquee-right {
+  animation: hvd-marquee-right 36s linear infinite;
+}
+
+.hvd-marquee-wrap:hover .hvd-marquee-track,
+.hvd-marquee-wrap:focus-within .hvd-marquee-track {
+  animation-play-state: paused;
+}
+
+/* View Transitions API smooth cross-fade + shared card morph */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 500ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes hvd-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.hvd-page-enter {
+  animation: hvd-fade-in 350ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Work card sibling focus dimming & blur */
+.hvd-work-card {
+  transition: transform 300ms var(--ease-main), opacity 300ms var(--ease-main),
+    filter 300ms var(--ease-main);
+  will-change: transform, opacity, filter;
+}
+
+.hvd-work-grid[data-focused="true"] .hvd-work-card[data-active="false"] {
+  opacity: 0.75;
+  filter: blur(1px);
+}
+
+/* Hero layer focus transitions (350 ms) */
+.hvd-hero-layer {
+  transition: filter 350ms var(--ease-main);
+  will-change: transform, opacity, filter;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hvd-star-spin,
+  .hvd-marquee-left,
+  .hvd-marquee-right,
+  .hvd-page-enter {
+    animation: none !important;
+  }
+
+  .hvd-work-grid[data-focused="true"] .hvd-work-card[data-active="false"] {
+    opacity: 1;
+    filter: none;
+  }
+
+  .hvd-hero-layer {
+    filter: none !important;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 150ms !important;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .hvd-work-grid[data-focused="true"] .hvd-work-card[data-active="false"] {
+    opacity: 1;
+    filter: none;
+  }
+}
+
+/* Footer reveal from beneath page on capable screens */
+.hvd-main-sheet {
+  position: relative;
+  z-index: 10;
+  background-color: var(--hvd-cream);
+}
+
+.hvd-footer-under {
+  position: sticky;
+  bottom: 0;
+  z-index: 0;
+}
+
+@media (prefers-reduced-motion: reduce), (max-height: 540px) {
+  .hvd-footer-under {
+    position: relative;
+    z-index: 10;
+  }
+}
+
+/* Skip link */
+.hvd-skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 1000;
+  background: var(--hvd-charcoal);
+  color: var(--hvd-cream);
+  padding: 0.75rem 1.25rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  transition: top 150ms ease;
+}
+
+.hvd-skip-link:focus {
+  top: 1rem;
+}
+
+/* Confetti animation for contact form success */
+@keyframes hvd-confetti-fall {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--dx), var(--dy), 0) rotate(var(--rot));
+    opacity: 0;
+  }
+}
+
+.hvd-confetti-piece {
+  position: fixed;
+  pointer-events: none;
+  z-index: 120;
+  animation: hvd-confetti-fall 1200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Services smooth panel expand */
+.hvd-accordion-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 380ms var(--ease-main);
+}
+
+.hvd-accordion-body[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.hvd-accordion-inner {
+  overflow: hidden;
+}
+
+/* Process monitor image wipe (400 ms) */
+@keyframes hvd-monitor-wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0% 0 0);
+  }
+}
+
+.hvd-monitor-wipe-in {
+  animation: hvd-monitor-wipe 400ms var(--ease-wipe) both;
+}
+
+/* Process Edit Console directional wipe cuts, push-in settle & masked text cut */
+@keyframes hvd-wipe-fwd {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0% 0 0);
+  }
+}
+
+@keyframes hvd-wipe-back {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0 0 0 0%);
+  }
+}
+
+@keyframes hvd-push-in {
+  from {
+    transform: scale(1.07);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes hvd-cut-up {
+  from {
+    transform: translate3d(0, 100%, 0);
+    opacity: 0;
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+.hvd-wipe-fwd {
+  animation: hvd-wipe-fwd 400ms var(--ease-wipe) both;
+}
+
+.hvd-wipe-back {
+  animation: hvd-wipe-back 400ms var(--ease-wipe) both;
+}
+
+.hvd-push-in {
+  animation: hvd-push-in 550ms var(--ease-main) both;
+}
+
+.hvd-cut-up {
+  animation: hvd-cut-up 320ms var(--ease-main) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hvd-monitor-wipe-in,
+  .hvd-wipe-fwd,
+  .hvd-wipe-back,
+  .hvd-cut-up {
+    animation: hvd-fade-in 150ms ease both;
+  }
+  .hvd-push-in {
+    animation: none !important;
+  }
+}

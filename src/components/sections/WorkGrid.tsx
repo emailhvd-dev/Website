@@ -1,0 +1,729 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import { useRouter } from "next/navigation";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import {
+  PROJECTS,
+  type Project,
+  type ProjectCategory,
+} from "@/content/projects";
+import { SITE_COPY } from "@/content/site";
+import {
+  useIsDesktop,
+  useIsTouchDevice,
+  usePrefersReducedMotion,
+} from "@/lib/useMedia";
+
+gsap.registerPlugin(ScrollTrigger);
+
+type FilterOption = "All" | ProjectCategory;
+
+const CARD_PILL_STYLES = [
+  "bg-orange text-black", // 01 — Burnt tangerine (black text per contrast rule)
+  "bg-teal text-cream", // 02 — Teal
+  "bg-violet text-cream", // 03 — Violet
+  "bg-cobalt text-cream", // 04 — Cobalt
+];
+
+export function WorkGrid() {
+  const router = useRouter();
+  const isDesktop = useIsDesktop();
+  const isTouch = useIsTouchDevice();
+  const reduced = usePrefersReducedMotion();
+  const useScrollStack = isDesktop && !isTouch && !reduced;
+
+  const [filter, setFilter] = useState<FilterOption>("All");
+  const [activeIndex, setActiveIndex] = useState(0);
+  const sectionRef = useRef<HTMLElement>(null);
+  const deckRef = useRef<HTMLDivElement>(null);
+  const stRef = useRef<ScrollTrigger | null>(null);
+  const didDragRef = useRef(false);
+  const posRef = useRef(0);
+  const prevScrollProgRef = useRef(0);
+  const posTweenRef = useRef<gsap.core.Tween | null>(null);
+  const wheelSnapTimerRef = useRef<number | null>(null);
+  const deckCardRefs = useRef<(HTMLElement | null)[]>([]);
+  const swipeTrackRef = useRef<HTMLDivElement>(null);
+  const swipeCardRefs = useRef<(HTMLElement | null)[]>([]);
+
+  const visibleProjects =
+    filter === "All"
+      ? PROJECTS
+      : PROJECTS.filter((p) => p.category === filter);
+
+  const count = visibleProjects.length;
+  const safeActive = Math.min(activeIndex, Math.max(0, count - 1));
+
+  // Apply continuous card-slides-right-to-left-over-stack transforms for pos in [0, count - 1]
+  const applyDeckPosition = useCallback(
+    (rawPos: number) => {
+      const maxPos = Math.max(0, count - 1);
+      const pos = Math.max(0, Math.min(maxPos, rawPos));
+      posRef.current = pos;
+
+      for (let i = 0; i < count; i++) {
+        const el = deckCardRefs.current[i];
+        if (!el) continue;
+
+        if (i === 0) {
+          // Base card anchors at 0; gently tucks back as cards stack over it
+          const buried = Math.max(0, Math.min(2, pos));
+          const scale = 1 - buried * 0.04;
+          const xPx = -buried * 14;
+          const opacity = Math.max(0.55, 1 - buried * 0.16);
+          el.style.transform = `translate3d(${xPx.toFixed(1)}px, 0, 0) scale(${scale.toFixed(
+            3
+          )})`;
+          el.style.opacity = opacity.toFixed(3);
+          continue;
+        }
+
+        // delta = 1 -> waiting one slot to the right (peeking gallery)
+        // delta = 0 -> landed squarely on top of the stack at x=0
+        // delta < 0 -> covered by later cards, neatly tucked beneath
+        const delta = i - pos;
+
+        if (delta >= 0) {
+          const xPct = delta * 105;
+          const rotDeg = Math.min(3.5, delta * 2.2);
+          el.style.transform = `translate3d(${xPct.toFixed(2)}%, 0, 0) rotate(${rotDeg.toFixed(
+            2
+          )}deg)`;
+          el.style.opacity = "1";
+        } else {
+          const buried = Math.min(2, -delta);
+          const scale = 1 - buried * 0.04;
+          const xPx = -buried * 14;
+          const opacity = Math.max(0.55, 1 - buried * 0.16);
+          el.style.transform = `translate3d(${xPx.toFixed(1)}px, 0, 0) scale(${scale.toFixed(
+            3
+          )})`;
+          el.style.opacity = opacity.toFixed(3);
+        }
+      }
+
+      const nextActive = Math.min(maxPos, Math.max(0, Math.round(pos)));
+      setActiveIndex((prev) => (prev === nextActive ? prev : nextActive));
+    },
+    [count]
+  );
+
+  const animateDeckTo = useCallback(
+    (targetRaw: number, duration = 0.45) => {
+      const maxPos = Math.max(0, count - 1);
+      const target = Math.max(0, Math.min(maxPos, targetRaw));
+      posTweenRef.current?.kill();
+      if (wheelSnapTimerRef.current !== null) {
+        window.clearTimeout(wheelSnapTimerRef.current);
+        wheelSnapTimerRef.current = null;
+      }
+      const proxy = { val: posRef.current };
+      posTweenRef.current = gsap.to(proxy, {
+        val: target,
+        duration,
+        ease: "power3.out",
+        onUpdate: () => applyDeckPosition(proxy.val),
+        onComplete: () => {
+          posTweenRef.current = null;
+        },
+      });
+    },
+    [count, applyDeckPosition]
+  );
+
+  // Desktop: short pin forces ONLY the first 2 cards (Card 1 -> Card 2), then unpins straight down to #process
+  useEffect(() => {
+    if (!useScrollStack || !sectionRef.current) {
+      stRef.current = null;
+      return;
+    }
+
+    const section = sectionRef.current;
+    const forcedMax = Math.min(1, Math.max(0, count - 1));
+    posTweenRef.current?.kill();
+    prevScrollProgRef.current = 0;
+    applyDeckPosition(0);
+
+    if (count <= 1) {
+      return;
+    }
+
+    const ctx = gsap.context(() => {
+      stRef.current = ScrollTrigger.create({
+        trigger: section,
+        start: "top top",
+        end: "+=85%",
+        pin: true,
+        scrub: 0.4,
+        refreshPriority: 2,
+        invalidateOnRefresh: true,
+        onRefresh: (self) => {
+          prevScrollProgRef.current = self.progress;
+          applyDeckPosition(posRef.current);
+        },
+        onUpdate: (self) => {
+          const delta = (self.progress - prevScrollProgRef.current) * forcedMax;
+          prevScrollProgRef.current = self.progress;
+          if (Math.abs(delta) > 0.0001) {
+            posTweenRef.current?.kill();
+            applyDeckPosition(posRef.current + delta);
+          }
+        },
+      });
+    }, section);
+
+    const rafRefresh = requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+    });
+
+    return () => {
+      cancelAnimationFrame(rafRefresh);
+      posTweenRef.current?.kill();
+      if (wheelSnapTimerRef.current !== null) {
+        window.clearTimeout(wheelSnapTimerRef.current);
+        wheelSnapTimerRef.current = null;
+      }
+      stRef.current = null;
+      ctx.revert();
+      ScrollTrigger.refresh();
+    };
+  }, [useScrollStack, count, filter, applyDeckPosition]);
+
+  // Desktop: horizontal trackpad / shift+wheel + mouse swipe drag freely browse ALL cards (0..count-1)
+  useEffect(() => {
+    if (!useScrollStack || count <= 1) return;
+    const section = sectionRef.current;
+    const deck = deckRef.current;
+    if (!section || !deck) return;
+    const maxPos = count - 1;
+
+    const onWheel = (e: WheelEvent) => {
+      const isHorizontal =
+        Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 2;
+      const isShiftWheel = e.shiftKey && Math.abs(e.deltaY) > 2;
+      if (!isHorizontal && !isShiftWheel) return;
+
+      const rect = section.getBoundingClientRect();
+      if (rect.bottom < 80 || rect.top > window.innerHeight - 80) return;
+
+      const rawDelta = isHorizontal ? e.deltaX : e.deltaY;
+      if (rawDelta < 0 && posRef.current <= 0.001) return;
+      if (rawDelta > 0 && posRef.current >= maxPos - 0.001) return;
+
+      e.preventDefault();
+      posTweenRef.current?.kill();
+      applyDeckPosition(posRef.current + rawDelta / 300);
+
+      if (wheelSnapTimerRef.current !== null) {
+        window.clearTimeout(wheelSnapTimerRef.current);
+      }
+      wheelSnapTimerRef.current = window.setTimeout(() => {
+        wheelSnapTimerRef.current = null;
+        animateDeckTo(Math.round(posRef.current), 0.32);
+      }, 140);
+    };
+
+    let activeDrag = false;
+    let startX = 0;
+    let startPos = 0;
+
+    const onPointerDown = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      activeDrag = true;
+      didDragRef.current = false;
+      startX = e.clientX;
+      startPos = posRef.current;
+    };
+
+    const onPointerMove = (e: PointerEvent) => {
+      if (!activeDrag) return;
+      const dx = e.clientX - startX;
+      if (!didDragRef.current && Math.abs(dx) < 6) return;
+      didDragRef.current = true;
+      posTweenRef.current?.kill();
+      if (wheelSnapTimerRef.current !== null) {
+        window.clearTimeout(wheelSnapTimerRef.current);
+        wheelSnapTimerRef.current = null;
+      }
+      applyDeckPosition(startPos + -dx / 340);
+    };
+
+    const endDrag = () => {
+      if (!activeDrag) return;
+      activeDrag = false;
+      if (didDragRef.current) {
+        animateDeckTo(Math.round(posRef.current), 0.38);
+        window.setTimeout(() => {
+          didDragRef.current = false;
+        }, 0);
+      }
+    };
+
+    section.addEventListener("wheel", onWheel, { passive: false });
+    deck.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("pointermove", onPointerMove);
+    window.addEventListener("pointerup", endDrag);
+    window.addEventListener("pointercancel", endDrag);
+
+    return () => {
+      section.removeEventListener("wheel", onWheel);
+      deck.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerup", endDrag);
+      window.removeEventListener("pointercancel", endDrag);
+    };
+  }, [useScrollStack, count, filter, applyDeckPosition, animateDeckTo]);
+
+  // Mobile/touch swipe active-index sync
+  useEffect(() => {
+    if (useScrollStack) return;
+    const track = swipeTrackRef.current;
+    if (!track) return;
+    let rafId = 0;
+
+    const sync = () => {
+      const left = track.scrollLeft;
+      let best = 0;
+      let bestDist = Infinity;
+      visibleProjects.forEach((_, idx) => {
+        const el = swipeCardRefs.current[idx];
+        if (!el) return;
+        const d = Math.abs(el.offsetLeft - left);
+        if (d < bestDist) {
+          bestDist = d;
+          best = idx;
+        }
+      });
+      setActiveIndex((prev) => (prev === best ? prev : best));
+    };
+
+    const onScroll = () => {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(sync);
+    };
+
+    track.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(rafId);
+      track.removeEventListener("scroll", onScroll);
+    };
+  }, [useScrollStack, visibleProjects]);
+
+  const jumpToCard = useCallback(
+    (index: number) => {
+      const clamped = Math.max(0, Math.min(count - 1, index));
+
+      if (useScrollStack) {
+        animateDeckTo(clamped, 0.45);
+        return;
+      }
+
+      setActiveIndex(clamped);
+      const track = swipeTrackRef.current;
+      const card = swipeCardRefs.current[clamped];
+      if (track && card) {
+        track.scrollTo({
+          left: card.offsetLeft,
+          behavior: reduced ? "auto" : "smooth",
+        });
+      }
+    },
+    [count, useScrollStack, reduced, animateDeckTo]
+  );
+
+  const handleFilterChange = (next: FilterOption) => {
+    if (next === filter) return;
+    posTweenRef.current?.kill();
+    posRef.current = 0;
+    prevScrollProgRef.current = 0;
+    setFilter(next);
+    setActiveIndex(0);
+    window.setTimeout(() => {
+      ScrollTrigger.refresh();
+      if (swipeTrackRef.current) {
+        swipeTrackRef.current.scrollTo({ left: 0, behavior: "auto" });
+      }
+    }, 60);
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLElement>) => {
+    if (count <= 1) return;
+    const tag = (e.target as HTMLElement | null)?.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      jumpToCard(safeActive + 1);
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      jumpToCard(safeActive - 1);
+    }
+  };
+
+  const navigateToProject = (
+    e: React.MouseEvent<HTMLElement>,
+    project: Project
+  ) => {
+    if (didDragRef.current) {
+      e.preventDefault();
+      return;
+    }
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
+    e.preventDefault();
+    const href = `/work/${project.slug}`;
+    const doc = document as Document & {
+      startViewTransition?: (cb: () => void | Promise<void>) => {
+        finished: Promise<void>;
+      };
+    };
+
+    if (!reduced && typeof doc.startViewTransition === "function") {
+      doc.startViewTransition(() => {
+        router.push(href);
+      });
+    } else {
+      router.push(href);
+    }
+  };
+
+  const formatNum = (n: number) => String(n).padStart(2, "0");
+
+  return (
+    <section
+      ref={sectionRef}
+      id="work"
+      data-header-theme="cream"
+      aria-labelledby="work-heading"
+      onKeyDown={handleKeyDown}
+      className="relative flex min-h-[100svh] items-center overflow-hidden scroll-mt-[72px] bg-cream pt-[76px] pb-6 text-charcoal lg:h-[100svh] lg:min-h-[600px]"
+    >
+      {/* Decorative right-edge brand color dot stack */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-24 right-5 hidden flex-col gap-2.5 xl:flex"
+      >
+        <span className="h-4 w-4 rounded-full bg-orange" />
+        <span className="h-4 w-4 rounded-full bg-violet" />
+        <span className="h-4 w-4 rounded-full bg-charcoal" />
+        <span className="h-4 w-4 rounded-full bg-teal" />
+        <span className="h-4 w-4 rounded-full bg-cobalt" />
+      </div>
+
+      <div className="hvd-container">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8">
+          {/* Left column (cols 1–4): Stacked Display Title, copy, avatar selector, counter & filters */}
+          <div className="lg:col-span-4">
+            <p className="hvd-mono-label text-charcoal/70">
+              {SITE_COPY.work.eyebrow}
+            </p>
+
+            <h2
+              id="work-heading"
+              className="hvd-display-section mt-2 text-charcoal leading-[0.9]"
+            >
+              <span className="block">Less</span>
+              <span className="block">talk.</span>
+              <span
+                className="block text-orange"
+                style={{ textShadow: "3px 3px 0 #1A1A1A" }}
+              >
+                More
+              </span>
+              <span className="inline-flex items-baseline gap-2">
+                <span>work</span>
+                <span
+                  aria-hidden="true"
+                  className="inline-block h-[0.17em] w-[0.17em] bg-orange"
+                />
+              </span>
+            </h2>
+
+            <p className="mt-3 max-w-[30ch] text-base leading-snug text-charcoal/80 md:text-lg">
+              A glance at the campaigns, reels and builds we’ve shaped to stand out.
+            </p>
+
+            {/* Overlapping circular thumbnail selector */}
+            <div
+              role="tablist"
+              aria-label="Select featured project"
+              className="mt-4 flex items-center"
+            >
+              {visibleProjects.map((project, idx) => {
+                const isActive = idx === safeActive;
+                return (
+                  <button
+                    key={project.slug}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    aria-label={`Show ${project.title}`}
+                    onClick={() => jumpToCard(idx)}
+                    style={{ zIndex: isActive ? 20 : count - idx }}
+                    className={`relative h-11 w-11 shrink-0 overflow-hidden rounded-full border-2 bg-charcoal transition-transform duration-200 focus-visible:z-30 ${
+                      idx > 0 ? "-ml-2.5" : ""
+                    } ${
+                      isActive
+                        ? "scale-110 border-orange ring-2 ring-orange/40"
+                        : "border-cream opacity-85 hover:scale-105 hover:opacity-100"
+                    }`}
+                  >
+                    <Image
+                      src={project.thumbnail}
+                      alt=""
+                      fill
+                      sizes="44px"
+                      className="object-cover"
+                    />
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* 01 / 04 counter + prev/next controls */}
+            <div className="mt-3.5 flex items-center gap-4">
+              <p className="font-mono text-sm font-semibold tracking-[0.06em] tabular-nums">
+                <span className="text-orange">{formatNum(safeActive + 1)}</span>
+                <span className="text-charcoal/55">
+                  {" "}
+                  / {formatNum(count)}
+                </span>
+              </p>
+
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => jumpToCard(safeActive - 1)}
+                  disabled={safeActive === 0}
+                  aria-label="Previous project"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border-2 border-charcoal bg-cream font-mono text-sm text-charcoal transition-colors hover:bg-charcoal hover:text-cream disabled:opacity-35"
+                >
+                  ←
+                </button>
+                <button
+                  type="button"
+                  onClick={() => jumpToCard(safeActive + 1)}
+                  disabled={safeActive >= count - 1}
+                  aria-label="Next project"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border-2 border-charcoal bg-cream font-mono text-sm text-charcoal transition-colors hover:bg-charcoal hover:text-cream disabled:opacity-35"
+                >
+                  →
+                </button>
+              </div>
+            </div>
+
+            {/* Compact category filter pills (always visible above fold!) */}
+            <div
+              role="group"
+              aria-label="Filter projects by category"
+              className="mt-4 flex flex-wrap gap-2"
+            >
+              {SITE_COPY.work.filters.map((option) => {
+                const active = filter === option;
+                return (
+                  <button
+                    key={option}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => handleFilterChange(option)}
+                    className={`rounded-full border border-charcoal px-3.5 py-1.5 font-mono text-[11px] font-semibold tracking-[0.08em] uppercase transition-colors ${
+                      active
+                        ? "bg-charcoal text-cream"
+                        : "bg-transparent text-charcoal hover:bg-charcoal/10"
+                    }`}
+                  >
+                    {option}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Right column (cols 5–12): Desktop Scroll-Driven Over-the-Stack Deck / Mobile Horizontal Swipe */}
+          <div className="min-w-0 lg:col-span-8">
+            {useScrollStack ? (
+              <div
+                ref={deckRef}
+                onDragStart={(e) => e.preventDefault()}
+                aria-label="Featured projects deck — scroll, drag left or right, or use arrow keys"
+                className="relative h-[min(70vh,520px)] w-full cursor-grab select-none active:cursor-grabbing"
+              >
+                {visibleProjects.map((project, idx) => {
+                  const isActive = idx === safeActive;
+                  const pillStyle =
+                    CARD_PILL_STYLES[idx % CARD_PILL_STYLES.length];
+
+                  return (
+                    <article
+                      key={project.slug}
+                      ref={(node) => {
+                        deckCardRefs.current[idx] = node;
+                      }}
+                      onClick={() => {
+                        if (didDragRef.current) return;
+                        if (!isActive) jumpToCard(idx);
+                      }}
+                      style={{
+                        zIndex: idx + 1,
+                        transform:
+                          idx === 0
+                            ? "translate3d(0, 0, 0)"
+                            : `translate3d(${idx * 105}%, 0, 0) rotate(${Math.min(
+                                3.5,
+                                idx * 2.2
+                              )}deg)`,
+                        viewTransitionName: `work-${project.slug}`,
+                      }}
+                      className={`absolute top-0 left-0 aspect-[3/4.05] h-full overflow-hidden rounded-[22px] border-2 border-charcoal bg-charcoal shadow-[9px_9px_0_0_#1A1A1A] will-change-transform ${
+                        isActive ? "" : "cursor-pointer"
+                      }`}
+                    >
+                      <Image
+                        src={project.thumbnail}
+                        alt={project.title}
+                        fill
+                        priority={idx < 3}
+                        sizes="(max-width: 1440px) 32vw, 390px"
+                        className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.04]"
+                        draggable={false}
+                      />
+
+                      <div
+                        aria-hidden="true"
+                        className={`pointer-events-none absolute inset-x-0 bottom-0 h-[56%] bg-gradient-to-t from-black/88 via-black/45 to-transparent transition-opacity duration-300 ${
+                          isActive ? "opacity-100" : "opacity-70"
+                        }`}
+                      />
+
+                      <a
+                        href={`/work/${project.slug}`}
+                        data-cursor="VIEW"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          navigateToProject(e, project);
+                        }}
+                        className={`absolute top-4 left-4 z-10 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-[11px] font-semibold tracking-[0.04em] shadow-[3px_3px_0_0_rgba(26,26,26,0.45)] transition-transform duration-200 hover:scale-105 ${pillStyle}`}
+                      >
+                        <svg
+                          viewBox="0 0 16 16"
+                          aria-hidden="true"
+                          className="h-3.5 w-3.5 shrink-0"
+                          fill="none"
+                        >
+                          <rect
+                            x="2"
+                            y="2"
+                            width="12"
+                            height="12"
+                            rx="3.5"
+                            stroke="currentColor"
+                            strokeWidth="1.6"
+                          />
+                          <circle
+                            cx="8"
+                            cy="8"
+                            r="2.6"
+                            stroke="currentColor"
+                            strokeWidth="1.6"
+                          />
+                        </svg>
+                        <span>See It Live</span>
+                        <span aria-hidden="true">↗</span>
+                      </a>
+
+                      <span className="pointer-events-none absolute top-4 right-4 rounded-full bg-cream/92 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-[0.08em] text-charcoal uppercase">
+                        {project.category}
+                      </span>
+
+                      <div className="absolute inset-x-0 bottom-0 z-10 p-6 text-cream">
+                        <h3 className="font-display text-3xl leading-[0.95] text-cream uppercase xl:text-4xl">
+                          {project.title}
+                        </h3>
+                        <p className="mt-2 line-clamp-2 text-sm leading-snug text-cream/85">
+                          {project.description}
+                        </p>
+                        <a
+                          href={`/work/${project.slug}`}
+                          data-cursor="VIEW"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            navigateToProject(e, project);
+                          }}
+                          className="mt-4 inline-flex items-center gap-1.5 border-b-2 border-cream pb-0.5 font-mono text-xs font-semibold tracking-[0.06em] text-cream uppercase transition-opacity hover:opacity-80"
+                        >
+                          <span>View Project</span>
+                          <span aria-hidden="true">↗</span>
+                        </a>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            ) : (
+              /* Mobile / touch / reduced motion: smooth native horizontal swipe strip */
+              <div
+                ref={swipeTrackRef}
+                className="hvd-no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto pr-8 pb-5 pt-2"
+              >
+                {visibleProjects.map((project, idx) => {
+                  const pillStyle =
+                    CARD_PILL_STYLES[idx % CARD_PILL_STYLES.length];
+                  return (
+                    <article
+                      key={project.slug}
+                      ref={(node) => {
+                        swipeCardRefs.current[idx] = node;
+                      }}
+                      className="relative aspect-[3/4.05] w-[82%] shrink-0 snap-start overflow-hidden rounded-[22px] border-2 border-charcoal bg-charcoal shadow-[8px_8px_0_0_#1A1A1A] sm:w-[46%]"
+                    >
+                      <Image
+                        src={project.thumbnail}
+                        alt={project.title}
+                        fill
+                        sizes="(max-width: 640px) 82vw, 44vw"
+                        className="object-cover"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-x-0 bottom-0 h-[56%] bg-gradient-to-t from-black/88 via-black/45 to-transparent"
+                      />
+                      <a
+                        href={`/work/${project.slug}`}
+                        onClick={(e) => navigateToProject(e, project)}
+                        className={`absolute top-4 left-4 z-10 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-[11px] font-semibold shadow-[3px_3px_0_0_rgba(26,26,26,0.45)] ${pillStyle}`}
+                      >
+                        <span>See It Live ↗</span>
+                      </a>
+                      <span className="pointer-events-none absolute top-4 right-4 rounded-full bg-cream/92 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-[0.08em] text-charcoal uppercase">
+                        {project.category}
+                      </span>
+                      <div className="absolute inset-x-0 bottom-0 z-10 p-5 text-cream">
+                        <h3 className="font-display text-3xl leading-[0.95] text-cream uppercase">
+                          {project.title}
+                        </h3>
+                        <p className="mt-2 line-clamp-2 text-sm leading-snug text-cream/85">
+                          {project.description}
+                        </p>
+                        <a
+                          href={`/work/${project.slug}`}
+                          onClick={(e) => navigateToProject(e, project)}
+                          className="mt-3 inline-flex items-center gap-1.5 border-b-2 border-cream pb-0.5 font-mono text-xs font-semibold tracking-[0.06em] text-cream uppercase"
+                        >
+                          <span>View Project</span>
+                          <span aria-hidden="true">↗</span>
+                        </a>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
