@@ -37,6 +37,7 @@ export function WorkGrid() {
 
   const [filter, setFilter] = useState<FilterOption>("All");
   const [activeIndex, setActiveIndex] = useState(0);
+  const [playingProject, setPlayingProject] = useState<Project | null>(null);
   const sectionRef = useRef<HTMLElement>(null);
   const deckRef = useRef<HTMLDivElement>(null);
   const stRef = useRef<ScrollTrigger | null>(null);
@@ -362,12 +363,34 @@ export function WorkGrid() {
     }
   };
 
+  // Close reel modal on Escape and lock background scroll while open
+  useEffect(() => {
+    if (!playingProject) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.__hvdLenis?.stop();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setPlayingProject(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.__hvdLenis?.start();
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [playingProject]);
+
   const navigateToProject = (
     e: React.MouseEvent<HTMLElement>,
     project: Project
   ) => {
     if (didDragRef.current) {
       e.preventDefault();
+      return;
+    }
+    if (project.driveId) {
+      e.preventDefault();
+      setPlayingProject(project);
       return;
     }
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
@@ -415,36 +438,51 @@ export function WorkGrid() {
 
       <div className="hvd-container">
         <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8">
-          {/* Left column (cols 1–4): Stacked Display Title on desktop, compact 2-line lockup on mobile */}
-          <div className="lg:col-span-4">
-            <p className="hvd-mono-label text-charcoal/70">
-              {SITE_COPY.work.eyebrow}
-            </p>
+          {/* Left column (cols 1–4): Stacked Display Title + 3D reaction sticker filling the open gap */}
+          <div className="relative lg:col-span-4">
+            <div className="flex items-end justify-between gap-2">
+              <div>
+                <p className="hvd-mono-label text-charcoal/70">
+                  {SITE_COPY.work.eyebrow}
+                </p>
 
-            <h2
-              id="work-heading"
-              className="hvd-display-section mt-2 text-charcoal leading-[0.9]"
-            >
-              <span className="block lg:block">
-                <span className="mr-2 inline-block lg:mr-0 lg:block">Less</span>
-                <span className="inline-block lg:block">talk.</span>
-              </span>
-              <span className="block lg:block">
-                <span
-                  className="mr-2 inline-block text-orange lg:mr-0 lg:block"
-                  style={{ textShadow: "3px 3px 0 #1A1A1A" }}
+                <h2
+                  id="work-heading"
+                  className="hvd-display-section mt-2 text-charcoal leading-[0.9]"
                 >
-                  More
-                </span>
-                <span className="inline-flex items-baseline gap-2">
-                  <span>work</span>
-                  <span
-                    aria-hidden="true"
-                    className="inline-block h-[0.17em] w-[0.17em] bg-orange"
-                  />
-                </span>
-              </span>
-            </h2>
+                  <span className="block lg:block">
+                    <span className="mr-2 inline-block lg:mr-0 lg:block">Less</span>
+                    <span className="inline-block lg:block">talk.</span>
+                  </span>
+                  <span className="block lg:block">
+                    <span
+                      className="mr-2 inline-block text-orange lg:mr-0 lg:block"
+                      style={{ textShadow: "3px 3px 0 #1A1A1A" }}
+                    >
+                      More
+                    </span>
+                    <span className="inline-flex items-baseline gap-2">
+                      <span>work</span>
+                      <span
+                        aria-hidden="true"
+                        className="inline-block h-[0.17em] w-[0.17em] bg-orange"
+                      />
+                    </span>
+                  </span>
+                </h2>
+              </div>
+
+              {/* 3D excited reaction sticker tucked cleanly into the open space beside the heading */}
+              <div className="relative aspect-[460/700] h-[112px] shrink-0 sm:h-[135px] lg:mb-2 lg:h-[clamp(145px,24vh,210px)]">
+                <Image
+                  src="/3d/work-3d.webp"
+                  alt="Harshvardhan reacting excitedly to HVD work"
+                  fill
+                  sizes="(max-width: 1024px) 100px, 150px"
+                  className="object-contain object-bottom drop-shadow-[0_12px_18px_rgba(26,26,26,0.24)]"
+                />
+              </div>
+            </div>
 
             <p className="mt-3 max-w-[30ch] text-base leading-snug text-charcoal/80 md:text-lg">
               A glance at the campaigns, reels and builds we’ve shaped to stand out.
@@ -467,8 +505,8 @@ export function WorkGrid() {
                     aria-label={`Show ${project.title}`}
                     onClick={() => jumpToCard(idx)}
                     style={{ zIndex: isActive ? 20 : count - idx }}
-                    className={`relative h-11 w-11 shrink-0 overflow-hidden rounded-full border-2 bg-charcoal transition-transform duration-200 focus-visible:z-30 ${
-                      idx > 0 ? "-ml-2.5" : ""
+                    className={`relative h-9 w-9 shrink-0 overflow-hidden rounded-full border-2 bg-charcoal transition-transform duration-200 focus-visible:z-30 sm:h-10 sm:w-10 ${
+                      idx > 0 ? "-ml-2" : ""
                     } ${
                       isActive
                         ? "scale-110 border-orange ring-2 ring-orange/40"
@@ -568,7 +606,11 @@ export function WorkGrid() {
                       }}
                       onClick={() => {
                         if (didDragRef.current) return;
-                        if (!isActive) jumpToCard(idx);
+                        if (!isActive) {
+                          jumpToCard(idx);
+                        } else if (project.driveId) {
+                          setPlayingProject(project);
+                        }
                       }}
                       style={{
                         zIndex: idx + 1,
@@ -582,7 +624,11 @@ export function WorkGrid() {
                         viewTransitionName: `work-${project.slug}`,
                       }}
                       className={`absolute top-0 left-0 aspect-[3/4.05] h-full overflow-hidden rounded-[22px] border-2 border-charcoal bg-charcoal shadow-[9px_9px_0_0_#1A1A1A] will-change-transform ${
-                        isActive ? "" : "cursor-pointer"
+                        isActive && project.driveId
+                          ? "cursor-pointer"
+                          : isActive
+                            ? ""
+                            : "cursor-pointer"
                       }`}
                     >
                       <Image
@@ -595,6 +641,17 @@ export function WorkGrid() {
                         draggable={false}
                       />
 
+                      {project.driveId && isActive && (
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute top-[40%] left-1/2 z-10 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-charcoal bg-orange text-black shadow-[4px_4px_0_0_#1A1A1A] transition-transform duration-200"
+                        >
+                          <svg viewBox="0 0 16 16" className="ml-0.5 h-6 w-6 fill-current">
+                            <path d="M4 2.5l9 5.5-9 5.5V2.5z" />
+                          </svg>
+                        </span>
+                      )}
+
                       <div
                         aria-hidden="true"
                         className={`pointer-events-none absolute inset-x-0 bottom-0 h-[56%] bg-gradient-to-t from-black/88 via-black/45 to-transparent transition-opacity duration-300 ${
@@ -604,42 +661,52 @@ export function WorkGrid() {
 
                       <a
                         href={`/work/${project.slug}`}
-                        data-cursor="VIEW"
+                        data-cursor={project.driveId ? "PLAY" : "VIEW"}
                         onClick={(e) => {
                           e.stopPropagation();
                           navigateToProject(e, project);
                         }}
                         className={`absolute top-4 left-4 z-10 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-[11px] font-semibold tracking-[0.04em] shadow-[3px_3px_0_0_rgba(26,26,26,0.45)] transition-transform duration-200 hover:scale-105 ${pillStyle}`}
                       >
-                        <svg
-                          viewBox="0 0 16 16"
-                          aria-hidden="true"
-                          className="h-3.5 w-3.5 shrink-0"
-                          fill="none"
-                        >
-                          <rect
-                            x="2"
-                            y="2"
-                            width="12"
-                            height="12"
-                            rx="3.5"
-                            stroke="currentColor"
-                            strokeWidth="1.6"
-                          />
-                          <circle
-                            cx="8"
-                            cy="8"
-                            r="2.6"
-                            stroke="currentColor"
-                            strokeWidth="1.6"
-                          />
-                        </svg>
-                        <span>See It Live</span>
-                        <span aria-hidden="true">↗</span>
+                        {project.driveId ? (
+                          <svg
+                            viewBox="0 0 16 16"
+                            aria-hidden="true"
+                            className="h-3 w-3 shrink-0 fill-current"
+                          >
+                            <path d="M4 2.5l9 5.5-9 5.5V2.5z" />
+                          </svg>
+                        ) : (
+                          <svg
+                            viewBox="0 0 16 16"
+                            aria-hidden="true"
+                            className="h-3.5 w-3.5 shrink-0"
+                            fill="none"
+                          >
+                            <rect
+                              x="2"
+                              y="2"
+                              width="12"
+                              height="12"
+                              rx="3.5"
+                              stroke="currentColor"
+                              strokeWidth="1.6"
+                            />
+                            <circle
+                              cx="8"
+                              cy="8"
+                              r="2.6"
+                              stroke="currentColor"
+                              strokeWidth="1.6"
+                            />
+                          </svg>
+                        )}
+                        <span>{project.driveId ? "Play Reel" : "See It Live"}</span>
+                        {!project.driveId && <span aria-hidden="true">↗</span>}
                       </a>
 
                       <span className="pointer-events-none absolute top-4 right-4 rounded-full bg-cream/92 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-[0.08em] text-charcoal uppercase">
-                        {project.category}
+                        {project.tag ?? project.category}
                       </span>
 
                       <div className="absolute inset-x-0 bottom-0 z-10 p-6 text-cream">
@@ -651,14 +718,14 @@ export function WorkGrid() {
                         </p>
                         <a
                           href={`/work/${project.slug}`}
-                          data-cursor="VIEW"
+                          data-cursor={project.driveId ? "PLAY" : "VIEW"}
                           onClick={(e) => {
                             e.stopPropagation();
                             navigateToProject(e, project);
                           }}
                           className="mt-4 inline-flex items-center gap-1.5 border-b-2 border-cream pb-0.5 font-mono text-xs font-semibold tracking-[0.06em] text-cream uppercase transition-opacity hover:opacity-80"
                         >
-                          <span>View Project</span>
+                          <span>{project.driveId ? "Watch Reel" : "View Project"}</span>
                           <span aria-hidden="true">↗</span>
                         </a>
                       </div>
@@ -681,7 +748,12 @@ export function WorkGrid() {
                       ref={(node) => {
                         swipeCardRefs.current[idx] = node;
                       }}
-                      className="relative aspect-[3/3.85] w-[78vw] max-w-[310px] shrink-0 snap-start overflow-hidden rounded-[22px] border-2 border-charcoal bg-charcoal shadow-[7px_7px_0_0_#1A1A1A] sm:aspect-[3/4.05] sm:w-[46%] sm:max-w-none"
+                      onClick={() => {
+                        if (project.driveId) setPlayingProject(project);
+                      }}
+                      className={`relative aspect-[3/3.85] w-[78vw] max-w-[310px] shrink-0 snap-start overflow-hidden rounded-[22px] border-2 border-charcoal bg-charcoal shadow-[7px_7px_0_0_#1A1A1A] sm:aspect-[3/4.05] sm:w-[46%] sm:max-w-none ${
+                        project.driveId ? "cursor-pointer" : ""
+                      }`}
                     >
                       <Image
                         src={project.thumbnail}
@@ -690,19 +762,32 @@ export function WorkGrid() {
                         sizes="(max-width: 640px) 78vw, 44vw"
                         className="object-cover"
                       />
+                      {project.driveId && (
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute top-[40%] left-1/2 z-10 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-charcoal bg-orange text-black shadow-[3px_3px_0_0_#1A1A1A]"
+                        >
+                          <svg viewBox="0 0 16 16" className="ml-0.5 h-5 w-5 fill-current">
+                            <path d="M4 2.5l9 5.5-9 5.5V2.5z" />
+                          </svg>
+                        </span>
+                      )}
                       <div
                         aria-hidden="true"
                         className="pointer-events-none absolute inset-x-0 bottom-0 h-[58%] bg-gradient-to-t from-black/90 via-black/48 to-transparent"
                       />
                       <a
                         href={`/work/${project.slug}`}
-                        onClick={(e) => navigateToProject(e, project)}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          navigateToProject(e, project);
+                        }}
                         className={`absolute top-3.5 left-3.5 z-10 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-mono text-[10px] font-semibold shadow-[3px_3px_0_0_rgba(26,26,26,0.45)] sm:top-4 sm:left-4 sm:px-3.5 sm:text-[11px] ${pillStyle}`}
                       >
-                        <span>See It Live ↗</span>
+                        <span>{project.driveId ? "▶ Play Reel" : "See It Live ↗"}</span>
                       </a>
                       <span className="pointer-events-none absolute top-3.5 right-3.5 rounded-full bg-cream/92 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-[0.08em] text-charcoal uppercase sm:top-4 sm:right-4">
-                        {project.category}
+                        {project.tag ?? project.category}
                       </span>
                       <div className="absolute inset-x-0 bottom-0 z-10 p-4.5 text-cream sm:p-5">
                         <h3 className="font-display text-[1.75rem] leading-[0.94] text-cream uppercase sm:text-3xl">
@@ -713,10 +798,13 @@ export function WorkGrid() {
                         </p>
                         <a
                           href={`/work/${project.slug}`}
-                          onClick={(e) => navigateToProject(e, project)}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            navigateToProject(e, project);
+                          }}
                           className="mt-3 inline-flex items-center gap-1.5 border-b-2 border-cream pb-0.5 font-mono text-[11px] font-semibold tracking-[0.06em] text-cream uppercase sm:text-xs"
                         >
-                          <span>View Project</span>
+                          <span>{project.driveId ? "Watch Reel" : "View Project"}</span>
                           <span aria-hidden="true">↗</span>
                         </a>
                       </div>
@@ -728,6 +816,56 @@ export function WorkGrid() {
           </div>
         </div>
       </div>
+
+      {/* Inline 9:16 Reel Player Modal — watch any project straight from #work */}
+      {playingProject?.driveId && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={playingProject.title}
+          onClick={() => setPlayingProject(null)}
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/82 p-4 backdrop-blur-sm"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="flex w-full max-w-[420px] flex-col overflow-hidden rounded-[22px] border-2 border-cream bg-charcoal shadow-[0_24px_60px_rgba(0,0,0,0.55)]"
+          >
+            <div className="flex items-center justify-between gap-3 border-b border-cream/20 px-4 py-3 text-cream">
+              <div className="min-w-0">
+                <p className="truncate font-display text-xl leading-none uppercase">
+                  {playingProject.title}
+                </p>
+                <a
+                  href={`https://drive.google.com/file/d/${playingProject.driveId}/view`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-mono text-[10px] tracking-[0.08em] text-orange uppercase hover:underline"
+                >
+                  Open in Drive ↗
+                </a>
+              </div>
+              <button
+                type="button"
+                onClick={() => setPlayingProject(null)}
+                aria-label="Close video player"
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-cream font-mono text-sm font-bold text-cream hover:bg-cream hover:text-charcoal"
+              >
+                ×
+              </button>
+            </div>
+
+            <div className="relative aspect-[9/16] max-h-[78vh] w-full bg-black">
+              <iframe
+                src={`https://drive.google.com/file/d/${playingProject.driveId}/preview`}
+                title={playingProject.title}
+                allow="autoplay; fullscreen"
+                allowFullScreen
+                className="h-full w-full border-0"
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

@@ -75,17 +75,32 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="pt-8">
-          <Image
-            src="/hvd-logo-black.png"
-            alt="HVD"
-            width={960}
-            height={379}
-            className="h-auto w-full max-w-[820px] select-none object-contain brightness-0 invert opacity-95"
-          />
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] tracking-[0.08em] text-cream/65 uppercase">
-            <span>© {new Date().getFullYear()} HVD</span>
-            <span>{SITE_COPY.contact.location}</span>
+        <div className="grid grid-cols-1 items-end gap-8 pt-8 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <Image
+              src="/hvd-logo-black.png"
+              alt="HVD"
+              width={960}
+              height={379}
+              className="h-auto w-full max-w-[700px] select-none object-contain brightness-0 invert opacity-95"
+            />
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] tracking-[0.08em] text-cream/65 uppercase">
+              <span>© {new Date().getFullYear()} HVD</span>
+              <span>{SITE_COPY.contact.location}</span>
+            </div>
+          </div>
+
+          {/* Right open footer space filled with footer.png 3D sticker */}
+          <div className="flex justify-center lg:col-span-5 lg:justify-end">
+            <div className="relative aspect-[677/760] w-full max-w-[320px] sm:max-w-[360px]">
+              <Image
+                src="/3d/footer-3d.webp"
+                alt="Good ideas can happen anywhere — Harshvardhan waving with a laptop"
+                fill
+                sizes="(max-width: 1024px) 320px, 360px"
+                className="object-contain object-bottom drop-shadow-[0_18px_28px_rgba(0,0,0,0.45)]"
+              />
+            </div>
           </div>
         </div>
       </div>

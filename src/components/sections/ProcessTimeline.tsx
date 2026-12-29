@@ -62,21 +62,33 @@ export function ProcessTimeline() {
       className="hvd-poster-grain relative flex min-h-[100svh] items-center scroll-mt-[72px] bg-cobalt pt-[92px] pb-12 text-cream lg:pt-[84px] lg:pb-8"
     >
       <div className="hvd-container flex flex-col gap-5 lg:gap-6">
-        {/* Compact single-band editorial header */}
-        <div className="flex flex-col gap-2">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="hvd-mono-label text-cream/80">Process</p>
-            <span className="inline-flex items-center gap-2 rounded-full border-2 border-charcoal bg-cream px-4 py-1 font-mono text-[11px] font-semibold tracking-[0.08em] text-charcoal shadow-[4px_4px_0_0_#1A1A1A] uppercase tabular-nums">
-              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-orange" />
-              <span>01 → 05 · Start to launch</span>
-            </span>
+        {/* Compact single-band editorial header + 3D Method whiteboard sticker */}
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
+          <div className="min-w-0 flex flex-col gap-2">
+            <div className="flex flex-wrap items-center gap-3">
+              <p className="hvd-mono-label text-cream/80">Process</p>
+              <span className="inline-flex items-center gap-2 rounded-full border-2 border-charcoal bg-cream px-4 py-1 font-mono text-[11px] font-semibold tracking-[0.08em] text-charcoal shadow-[4px_4px_0_0_#1A1A1A] uppercase tabular-nums">
+                <span aria-hidden="true" className="h-2 w-2 rounded-full bg-orange" />
+                <span>01 → 05 · Start to launch</span>
+              </span>
+            </div>
+            <h2
+              id="process-heading"
+              className="hvd-display-section text-cream"
+            >
+              There’s a method to our chaos.
+            </h2>
           </div>
-          <h2
-            id="process-heading"
-            className="hvd-display-section text-cream"
-          >
-            There’s a method to our chaos.
-          </h2>
+
+          <div className="relative mx-auto -mb-2 aspect-[667/760] h-[155px] shrink-0 lg:mx-0 lg:-mb-3 lg:h-[clamp(145px,22vh,195px)]">
+            <Image
+              src="/3d/process-3d.webp"
+              alt="Harshvardhan presenting the HVD method whiteboard"
+              fill
+              sizes="(max-width: 1024px) 140px, 180px"
+              className="object-contain object-bottom drop-shadow-[0_14px_20px_rgba(26,26,26,0.34)]"
+            />
+          </div>
         </div>
 
         {/* All 5 stages visible at once: connected vertical rail on mobile, storyboard row on desktop */}

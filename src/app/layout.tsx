@@ -35,7 +35,7 @@ const caveat = Caveat({
 });
 
 export const metadata: Metadata = {
-  title: "HVD — Boring is cancelled.",
+  title: "HVD — Content that converts.",
   description:
     "Strategy. Content. Design. Digital chaos. Creative studio based in Jaipur, India.",
 };

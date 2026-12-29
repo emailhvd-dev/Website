@@ -8,10 +8,7 @@ import { SITE_COPY } from "@/content/site";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { ClientAvatar } from "@/components/ui/ClientAvatar";
 import { AboutSection } from "@/components/sections/AboutSection";
-import {
-  HeroSocialBackScraps,
-  HeroSocialCallouts,
-} from "@/components/sections/hero/HeroPosterArt";
+import { HeroSocialBackScraps } from "@/components/sections/hero/HeroPosterArt";
 import { HeroReelsPhone } from "@/components/sections/hero/HeroReelsPhone";
 import { lerp, LERP } from "@/lib/motion";
 import {
@@ -22,14 +19,14 @@ import {
 
 gsap.registerPlugin(ScrollTrigger);
 
-type SocialLayerId = "scraps" | "phone" | "guy" | "badge" | "callouts";
+type SocialLayerId = "scraps" | "phone" | "mascot" | "badge" | "pill";
 
 const LAYER_CONFIG: Record<SocialLayerId, { travel: number; enterMs: number; rot?: number }> = {
   scraps: { travel: 6, enterMs: 120 },
-  phone: { travel: 14, enterMs: 220, rot: 2.5 },
-  guy: { travel: 22, enterMs: 320 },
-  badge: { travel: 34, enterMs: 420, rot: -5 },
-  callouts: { travel: 38, enterMs: 480 },
+  phone: { travel: 14, enterMs: 200, rot: 2.5 },
+  mascot: { travel: 24, enterMs: 300, rot: -1.5 },
+  badge: { travel: 34, enterMs: 380, rot: -5 },
+  pill: { travel: 30, enterMs: 420 },
 };
 
 export function HeroRackFocus() {
@@ -273,23 +270,28 @@ export function HeroRackFocus() {
             ref={headlineRef}
             className="relative z-20 will-change-[transform,opacity] lg:col-start-1 lg:col-end-7 lg:row-start-1"
           >
-            {/* Hand-drawn poster ink rays upper-left */}
-            <svg
-              viewBox="0 0 80 56"
-              aria-hidden="true"
-              className="mb-1 hidden h-10 w-14 sm:block"
-              fill="none"
-            >
-              <path
-                d="M14 48 L6 16 M32 42 L34 8 M48 48 L68 24"
-                stroke="#D85A24"
-                strokeWidth="6"
-                strokeLinecap="round"
-              />
-            </svg>
+            {/* Hand-drawn poster ink rays + crisp business eyebrow */}
+            <div className="mb-2 flex items-center gap-3">
+              <svg
+                viewBox="0 0 80 56"
+                aria-hidden="true"
+                className="hidden h-8 w-11 shrink-0 sm:block"
+                fill="none"
+              >
+                <path
+                  d="M14 48 L6 16 M32 42 L34 8 M48 48 L68 24"
+                  stroke="#D85A24"
+                  strokeWidth="6"
+                  strokeLinecap="round"
+                />
+              </svg>
+              <p className="font-mono text-[11px] font-semibold tracking-[0.1em] text-charcoal/80 uppercase sm:text-xs">
+                Creative Studio · Jaipur · Video, Social &amp; Web
+              </p>
+            </div>
 
-            <h1 className="hvd-display-hero text-charcoal">
-              <span className="block">{SITE_COPY.hero.line1}</span>
+            <h1 className="font-display text-[clamp(48px,min(8.4vw,15.5vh),128px)] leading-[0.93] tracking-[-0.02em] text-charcoal uppercase">
+              <span className="block whitespace-nowrap">{SITE_COPY.hero.line1}</span>
               <span className="relative mt-2 inline-block -rotate-[1.6deg]">
                 <span
                   aria-hidden="true"
@@ -325,9 +327,9 @@ export function HeroRackFocus() {
             {/* Subline on ripped cream highlight strip */}
             <div className="mt-4 inline-block -rotate-[0.6deg] border border-charcoal/15 bg-[#FFF9F0] px-4 py-2 shadow-[4px_4px_0_0_rgba(26,26,26,0.12)]">
               <p className="text-base leading-snug font-semibold text-charcoal sm:text-xl md:text-2xl">
-                Strategy. Content. Design.{" "}
+                Video shoots. Reels. Branding.{" "}
                 <span className="relative inline-block">
-                  <span>Digital chaos.</span>
+                  <span>Websites.</span>
                   <span
                     aria-hidden="true"
                     className="absolute inset-x-0 -bottom-0.5 h-[4px] rounded-full bg-orange"
@@ -427,14 +429,14 @@ export function HeroRackFocus() {
             )}
           </div>
 
-          {/* Right columns 7–12: Social-Media-Main 2.5D Collage Stage */}
+          {/* Right columns 7–12: Tilted Reels Phone behind + Crisp 3D Harsh in front */}
           <div className="relative z-10 flex justify-center lg:col-start-7 lg:col-end-13 lg:row-start-1 lg:justify-end">
             <div
               ref={stageTiltRef}
-              className="relative w-[min(100%,calc((100svh-120px)*1.10))] max-w-[660px] will-change-transform"
-              style={{ aspectRatio: "640 / 580" }}
+              className="relative w-[min(100%,calc((100svh-116px)*1.06))] max-w-[640px] will-change-transform"
+              style={{ aspectRatio: "640 / 590" }}
             >
-              {/* Layer 1: Torn violet/teal/orange paper scraps + violet halftone dots */}
+              {/* Layer 1: Torn violet/teal/orange paper scraps + halftone dots */}
               <div
                 ref={(node) => {
                   if (node) layerOuterRefs.current.set("scraps", node);
@@ -454,7 +456,7 @@ export function HeroRackFocus() {
                 </div>
               </div>
 
-              {/* Layer 2: Crisp Interactive Tilted Reels Smartphone (real HVD assets, zero fake views) */}
+              {/* Layer 2: Interactive tilted Reels Smartphone peeking behind Harsh on the right */}
               <div
                 ref={(node) => {
                   if (node) layerOuterRefs.current.set("phone", node);
@@ -472,43 +474,43 @@ export function HeroRackFocus() {
                 >
                   <div
                     ref={phoneAnchorRef}
-                    className="absolute top-[2%] right-[5%] w-[44%] rotate-[3.5deg] sm:right-[6%] sm:w-[42%]"
+                    className="absolute top-[2%] right-[2%] w-[42%] rotate-[4.5deg] sm:right-[4%] sm:w-[40%]"
                   >
                     <HeroReelsPhone />
                   </div>
                 </div>
               </div>
 
-              {/* Layer 3: Ultra-sharp HD Bored Harshvardhan cutout holding smartphone */}
+              {/* Layer 3: 1stpage.png — 3D Harsh stepping forward on the left */}
               <div
                 ref={(node) => {
-                  if (node) layerOuterRefs.current.set("guy", node);
-                  else layerOuterRefs.current.delete("guy");
+                  if (node) layerOuterRefs.current.set("mascot", node);
+                  else layerOuterRefs.current.delete("mascot");
                 }}
                 style={{ zIndex: 3 }}
                 className="pointer-events-none absolute inset-0"
               >
                 <div
                   ref={(node) => {
-                    if (node) layerParallaxRefs.current.set("guy", node);
-                    else layerParallaxRefs.current.delete("guy");
+                    if (node) layerParallaxRefs.current.set("mascot", node);
+                    else layerParallaxRefs.current.delete("mascot");
                   }}
                   className="relative h-full w-full will-change-transform"
                 >
-                  <div className="absolute bottom-[5%] left-[0%] aspect-[780/791] w-[62%] sm:bottom-[6%] sm:w-[59%]">
+                  <div className="absolute bottom-[3%] left-[-2%] aspect-[712/920] h-[93%] sm:left-[0%]">
                     <Image
-                      src="/hero/hero-bored-guy-hd.webp"
-                      alt="Harshvardhan looking bored while scrolling social media on a smartphone"
+                      src="/3d/hero-3d.webp"
+                      alt="Harshvardhan carrying a cinema camera rig, laptop, and storyboard notes"
                       fill
                       priority
-                      sizes="(max-width: 1024px) 56vw, 380px"
-                      className="object-contain object-bottom drop-shadow-[0_14px_24px_rgba(26,26,26,0.22)]"
+                      sizes="(max-width: 1024px) 62vw, 420px"
+                      className="object-contain object-bottom drop-shadow-[0_20px_28px_rgba(26,26,26,0.3)]"
                     />
                   </div>
                 </div>
               </div>
 
-              {/* Layer 4: Matte burnt-tangerine Play notification bubble badge */}
+              {/* Layer 4: Matte orange Play badge peeking at top-right of the Reels phone */}
               <div
                 ref={(node) => {
                   if (node) layerOuterRefs.current.set("badge", node);
@@ -524,7 +526,7 @@ export function HeroRackFocus() {
                   }}
                   className="relative h-full w-full will-change-transform"
                 >
-                  <div className="absolute top-[0%] right-[1%] aspect-square w-[14%] rotate-[10deg] sm:top-[1%] sm:right-[-1%] sm:w-[15%]">
+                  <div className="absolute top-[0%] right-[0%] aspect-square w-[14%] rotate-[10deg] sm:top-[1%] sm:right-[0%] sm:w-[14%]">
                     <Image
                       src="/hero/hero-play-badge.webp"
                       alt=""
@@ -538,23 +540,31 @@ export function HeroRackFocus() {
                 </div>
               </div>
 
-              {/* Layer 5: "The internet needs better." callout + curved arrow + @user.hvd pill */}
+              {/* Layer 5: Confirmed @user.hvd handle pill */}
               <div
                 ref={(node) => {
-                  if (node) layerOuterRefs.current.set("callouts", node);
-                  else layerOuterRefs.current.delete("callouts");
+                  if (node) layerOuterRefs.current.set("pill", node);
+                  else layerOuterRefs.current.delete("pill");
                 }}
                 style={{ zIndex: 5 }}
-                className="pointer-events-none absolute inset-0"
+                className="pointer-events-none absolute inset-x-0 bottom-[0%] flex justify-center"
               >
                 <div
                   ref={(node) => {
-                    if (node) layerParallaxRefs.current.set("callouts", node);
-                    else layerParallaxRefs.current.delete("callouts");
+                    if (node) layerParallaxRefs.current.set("pill", node);
+                    else layerParallaxRefs.current.delete("pill");
                   }}
-                  className="h-full w-full will-change-transform"
+                  className="pointer-events-auto will-change-transform"
                 >
-                  <HeroSocialCallouts />
+                  <a
+                    href={SITE_COPY.contact.instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full border-2 border-charcoal bg-cream px-4 py-1 font-mono text-[11px] font-semibold tracking-[0.06em] text-charcoal shadow-[4px_4px_0_0_rgba(26,26,26,0.22)] transition-colors hover:bg-charcoal hover:text-cream"
+                  >
+                    <span className="h-2 w-2 rounded-full bg-orange" />
+                    <span>@user.hvd</span>
+                  </a>
                 </div>
               </div>
             </div>

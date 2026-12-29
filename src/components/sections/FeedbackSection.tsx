@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SITE_COPY } from "@/content/site";
@@ -106,9 +107,9 @@ export function FeedbackSection() {
       className="hvd-poster-grain on-dark relative overflow-hidden scroll-mt-[72px] bg-teal pt-[92px] pb-14 text-cream lg:pt-[92px] lg:pb-16"
     >
       <div className="hvd-container">
-        {/* Heading + interactive Instagram client avatar strip */}
-        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-          <div>
+        {/* Heading + interactive Instagram client avatar strip + 3D pointing sticker */}
+        <div className="relative flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+          <div className="min-w-0">
             <p className="hvd-mono-label text-cream/85">
               {SITE_COPY.feedback.eyebrow}
             </p>
@@ -118,36 +119,47 @@ export function FeedbackSection() {
             >
               {SITE_COPY.feedback.heading}
             </h2>
+
+            <div className="mt-4 flex flex-wrap items-center gap-3">
+              <div className="flex items-center">
+                {items.map((client, idx) => (
+                  <a
+                    key={client.id}
+                    href={client.instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Visit ${client.author} on Instagram`}
+                    style={{ zIndex: items.length - idx }}
+                    className={`relative inline-flex transition-transform duration-200 hover:z-30 hover:-translate-y-1 ${
+                      idx > 0 ? "-ml-2" : ""
+                    }`}
+                  >
+                    <ClientAvatar
+                      name={client.author}
+                      initials={client.initials}
+                      avatar={client.avatar}
+                      accentClass={client.accentClass}
+                      sizeClass="h-9 w-9 text-xs"
+                      ringClass="border-2 border-cream shadow-[0_3px_8px_rgba(26,26,26,0.28)]"
+                    />
+                  </a>
+                ))}
+              </div>
+              <span className="font-mono text-[11px] font-semibold tracking-[0.08em] text-cream/85 uppercase tabular-nums">
+                {String(items.length).padStart(2, "0")} verified reviews
+              </span>
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <div className="flex items-center">
-              {items.map((client, idx) => (
-                <a
-                  key={client.id}
-                  href={client.instagramUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Visit ${client.author} on Instagram`}
-                  style={{ zIndex: items.length - idx }}
-                  className={`relative inline-flex transition-transform duration-200 hover:z-30 hover:-translate-y-1 ${
-                    idx > 0 ? "-ml-2" : ""
-                  }`}
-                >
-                  <ClientAvatar
-                    name={client.author}
-                    initials={client.initials}
-                    avatar={client.avatar}
-                    accentClass={client.accentClass}
-                    sizeClass="h-9 w-9 text-xs"
-                    ringClass="border-2 border-cream shadow-[0_3px_8px_rgba(26,26,26,0.28)]"
-                  />
-                </a>
-              ))}
-            </div>
-            <span className="font-mono text-[11px] font-semibold tracking-[0.08em] text-cream/85 uppercase tabular-nums">
-              {String(items.length).padStart(2, "0")} verified reviews
-            </span>
+          {/* 3D sticker grinning and pointing straight down at the review cards */}
+          <div className="relative mx-auto -mb-5 aspect-[507/760] h-[195px] shrink-0 lg:mx-0 lg:-mb-9 lg:mr-4 lg:h-[clamp(200px,30vh,255px)]">
+            <Image
+              src="/3d/feedback-3d.webp"
+              alt="Harshvardhan pointing down to client reviews"
+              fill
+              sizes="(max-width: 1024px) 140px, 190px"
+              className="object-contain object-bottom drop-shadow-[0_14px_22px_rgba(26,26,26,0.34)]"
+            />
           </div>
         </div>
 

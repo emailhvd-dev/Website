@@ -11,18 +11,18 @@ interface ReelTile {
 
 // Crisp real HVD visuals & brand hooks inside the Reels phone — zero fake views or third-party creators!
 const REEL_TILES: ReelTile[] = [
-  { src: "/hvd/about-hd-2.webp", alt: "Studio camera shoot", hook: "SHOOT" },
-  { src: "/work/work-01.webp", alt: "Wedding film direction", hook: "FILMS" },
-  { src: "/work/work-02-coffee.webp", alt: "Coffee brand campaign", hook: "BRANDS", accent: "#D85A24" },
+  { src: "/work/samples/event-party.webp", alt: "Event highlight reel", hook: "EVENTS", accent: "#D85A24" },
+  { src: "/work/samples/ugc-01.webp", alt: "Creator UGC reel", hook: "UGC" },
+  { src: "/work/samples/brand-presenter.webp", alt: "On-site brand reel", hook: "BRANDS" },
+  { src: "/work/samples/brand-road.webp", alt: "Outdoor promo reel", hook: "PROMO" },
+  { src: "/work/samples/cinematic-drone.webp", alt: "Aerial establishing drone cut", hook: "DRONE", accent: "#6844B8" },
+  { src: "/work/samples/brand-storefront.webp", alt: "Storefront retail showcase", hook: "RETAIL" },
   { src: "/hvd/about-hd-1.webp", alt: "Content planning whiteboard", hook: "PLAN" },
-  { src: "/hvd/about-hd-3.webp", alt: "Video timeline editing desk", hook: "EDITS", accent: "#6844B8" },
-  { src: "/process/process-3.webp", alt: "Cinema camera setup", hook: "MOTION" },
+  { src: "/hvd/about-hd-2.webp", alt: "Studio camera shoot", hook: "SHOOT", accent: "#167D68" },
+  { src: "/hvd/about-hd-3.webp", alt: "Video timeline editing desk", hook: "EDITS" },
   { src: "/work/work-03-hd.webp", alt: "Edit suite laptop timeline", hook: "REELS" },
-  { src: "/process/process-2.webp", alt: "Folded campaign strategy map", hook: "IDEAS", accent: "#167D68" },
-  { src: "/work/work-04-hd.webp", alt: "Studio website design setup", hook: "WEB" },
-  { src: "/process/process-4.webp", alt: "Editorial scissors", hook: "CUTS" },
-  { src: "/process/process-1.webp", alt: "Research magnifying glass", hook: "HOOKS" },
-  { src: "/process/process-5.webp", alt: "Launch rocket toy", hook: "LAUNCH", accent: "#D85A24" },
+  { src: "/work/work-04-hd.webp", alt: "Studio website design setup", hook: "WEB", accent: "#D85A24" },
+  { src: "/process/process-5.webp", alt: "Launch rocket", hook: "LAUNCH" },
 ];
 
 export function HeroReelsPhone() {

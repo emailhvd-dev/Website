@@ -68,10 +68,9 @@ export const BRAND_COLORS: Record<
 export const SITE_COPY = {
   brandName: "HVD",
   hero: {
-    // Confirm final approval from HVD before launch
-    line1: "Boring is",
-    line2: "cancelled.",
-    subline: "Strategy. Content. Design. Digital chaos.",
+    line1: "Content that",
+    line2: "converts.",
+    subline: "Video shoots. Reels. Branding. Websites.",
     primaryCta: "Explore our work",
     secondaryCta: "Let’s talk",
   },

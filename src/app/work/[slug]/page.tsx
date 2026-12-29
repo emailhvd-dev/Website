@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getProjectBySlug, PROJECTS } from "@/content/projects";
 import { SiteFooter } from "@/components/sections/SiteFooter";
 import { MagneticButton } from "@/components/ui/MagneticButton";
+import { SampleReelGallery } from "@/components/work/SampleReelGallery";
 
 export function generateStaticParams() {
   return PROJECTS.map((project) => ({ slug: project.slug }));
@@ -69,19 +70,38 @@ export default async function CaseStudyPage({
             </p>
           )}
 
-          <div
-            className="relative mt-10 aspect-[16/9] w-full overflow-hidden rounded-xl bg-charcoal"
-            style={{ viewTransitionName: `work-${project.slug}` }}
-          >
-            <Image
-              src={project.thumbnail}
-              alt={project.title}
-              fill
-              priority
-              sizes="(max-width: 1440px) 92vw, 1280px"
-              className="object-cover"
-            />
-          </div>
+          {project.driveId ? (
+            <div className="mt-10 flex justify-center">
+              <div className="relative aspect-[9/16] max-h-[78vh] w-full max-w-[420px] overflow-hidden rounded-[22px] border-2 border-charcoal bg-black shadow-[9px_9px_0_0_#1A1A1A]">
+                <iframe
+                  src={`https://drive.google.com/file/d/${project.driveId}/preview`}
+                  title={project.title}
+                  allow="autoplay; fullscreen"
+                  allowFullScreen
+                  className="h-full w-full border-0"
+                />
+              </div>
+            </div>
+          ) : (
+            <div
+              className="relative mt-10 aspect-[16/9] w-full overflow-hidden rounded-xl bg-charcoal"
+              style={{ viewTransitionName: `work-${project.slug}` }}
+            >
+              <Image
+                src={project.thumbnail}
+                alt={project.title}
+                fill
+                priority
+                sizes="(max-width: 1440px) 92vw, 1280px"
+                className="object-cover"
+              />
+            </div>
+          )}
+
+          {/* Real HVD Drive sample reels for this category */}
+          {project.samples && project.samples.length > 0 && (
+            <SampleReelGallery samples={project.samples} />
+          )}
 
           {/* Only populated case-study fields render; unknown values stay hidden */}
           {hasDetails && (
