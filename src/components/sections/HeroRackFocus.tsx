@@ -270,25 +270,20 @@ export function HeroRackFocus() {
             ref={headlineRef}
             className="relative z-20 will-change-[transform,opacity] lg:col-start-1 lg:col-end-7 lg:row-start-1"
           >
-            {/* Hand-drawn poster ink rays + crisp business eyebrow */}
-            <div className="mb-2 flex items-center gap-3">
-              <svg
-                viewBox="0 0 80 56"
-                aria-hidden="true"
-                className="hidden h-8 w-11 shrink-0 sm:block"
-                fill="none"
-              >
-                <path
-                  d="M14 48 L6 16 M32 42 L34 8 M48 48 L68 24"
-                  stroke="#D85A24"
-                  strokeWidth="6"
-                  strokeLinecap="round"
-                />
-              </svg>
-              <p className="font-mono text-[11px] font-semibold tracking-[0.1em] text-charcoal/80 uppercase sm:text-xs">
-                Creative Studio · Jaipur · Video, Social &amp; Web
-              </p>
-            </div>
+            {/* Hand-drawn poster ink rays upper-left */}
+            <svg
+              viewBox="0 0 80 56"
+              aria-hidden="true"
+              className="mb-1 hidden h-10 w-14 sm:block"
+              fill="none"
+            >
+              <path
+                d="M14 48 L6 16 M32 42 L34 8 M48 48 L68 24"
+                stroke="#D85A24"
+                strokeWidth="6"
+                strokeLinecap="round"
+              />
+            </svg>
 
             <h1 className="font-display text-[clamp(48px,min(8.4vw,15.5vh),128px)] leading-[0.93] tracking-[-0.02em] text-charcoal uppercase">
               <span className="block whitespace-nowrap">{SITE_COPY.hero.line1}</span>
