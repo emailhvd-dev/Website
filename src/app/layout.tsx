@@ -35,9 +35,25 @@ const caveat = Caveat({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://hvdcreative4os.in"),
   title: "HVD — Content that converts.",
   description:
     "Strategy. Content. Design. Digital chaos. BASED ON EARTH. AVAILABLE WORLDWIDE.",
+  openGraph: {
+    title: "HVD — Content that converts.",
+    description:
+      "Strategy. Content. Design. Digital chaos. BASED ON EARTH. AVAILABLE WORLDWIDE.",
+    url: "/",
+    siteName: "HVD",
+    type: "website",
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "HVD — Content that converts.",
+    description:
+      "Strategy. Content. Design. Digital chaos. BASED ON EARTH. AVAILABLE WORLDWIDE.",
+  },
 };
 
 export default function RootLayout({
