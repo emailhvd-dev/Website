@@ -180,15 +180,26 @@ export function MenuOverlay({
       >
         <div className="space-y-2 text-sm text-cream">
           <p className="font-medium">{SITE_COPY.contact.location}</p>
-          <a
-            href={SITE_COPY.contact.instagramUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            tabIndex={open ? 0 : -1}
-            className="inline-block font-mono text-xs tracking-[0.06em] underline underline-offset-4 hover:opacity-80"
-          >
-            Instagram {SITE_COPY.contact.instagramHandle}
-          </a>
+          <p>
+            <a
+              href={`mailto:${SITE_COPY.contact.email}`}
+              tabIndex={open ? 0 : -1}
+              className="inline-block font-mono text-xs tracking-[0.04em] underline underline-offset-4 hover:opacity-80"
+            >
+              {SITE_COPY.contact.email}
+            </a>
+          </p>
+          <p>
+            <a
+              href={SITE_COPY.contact.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              tabIndex={open ? 0 : -1}
+              className="inline-block font-mono text-xs tracking-[0.06em] underline underline-offset-4 hover:opacity-80"
+            >
+              Instagram {SITE_COPY.contact.instagramHandle}
+            </a>
+          </p>
         </div>
         <div className="mt-6 border-t border-cream/25 pt-4">
           <Link

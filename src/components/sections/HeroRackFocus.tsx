@@ -422,6 +422,13 @@ export function HeroRackFocus() {
                 </div>
               </a>
             )}
+
+            <a
+              href={`mailto:${SITE_COPY.contact.email}`}
+              className="mt-3 block w-fit font-mono text-xs font-semibold tracking-[0.04em] text-charcoal underline decoration-orange decoration-2 underline-offset-4 transition-colors hover:text-orange sm:text-sm"
+            >
+              {SITE_COPY.contact.email}
+            </a>
           </div>
 
           {/* Right columns 7–12: Tilted Reels Phone behind + Crisp 3D Harsh in front */}

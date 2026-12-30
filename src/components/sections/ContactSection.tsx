@@ -138,7 +138,7 @@ export function ContactSection() {
             <p>
               <a
                 href={`mailto:${SITE_COPY.contact.email}`}
-                className="underline underline-offset-4 transition-opacity hover:opacity-75"
+                className="text-sm font-bold underline underline-offset-4 transition-opacity hover:opacity-75"
               >
                 {SITE_COPY.contact.email}
               </a>
