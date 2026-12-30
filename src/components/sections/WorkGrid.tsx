@@ -29,6 +29,8 @@ const CARD_PILL_STYLES = [
   "bg-cobalt text-cream", // 04 — Cobalt
 ];
 
+const hasReel = (project: Project) => Boolean(project.driveId || project.video);
+
 export function WorkGrid() {
   const router = useRouter();
   const isDesktop = useIsDesktop();
@@ -389,7 +391,7 @@ export function WorkGrid() {
       e.preventDefault();
       return;
     }
-    if (project.driveId) {
+    if (hasReel(project)) {
       e.preventDefault();
       setPlayingProject(project);
       return;
@@ -459,11 +461,11 @@ export function WorkGrid() {
                 </h2>
               </div>
 
-              {/* 3D excited reaction sticker sized bold beside the heading */}
-              <div className="relative aspect-[460/700] h-[160px] shrink-0 sm:h-[190px] lg:-mr-2 lg:mb-1 lg:h-[clamp(190px,32vh,265px)]">
+              {/* 3D focused detective sticker sized bold beside the heading */}
+              <div className="relative aspect-[500/760] h-[160px] shrink-0 sm:h-[190px] lg:-mr-2 lg:mb-1 lg:h-[clamp(190px,32vh,265px)]">
                 <Image
-                  src="/3d/work-3d.webp"
-                  alt="Harshvardhan reacting excitedly to HVD work"
+                  src="/3d/work-3d-detective.webp"
+                  alt="Harshvardhan inspecting HVD work through a magnifying glass"
                   fill
                   sizes="(max-width: 1024px) 130px, 190px"
                   className="object-contain object-bottom drop-shadow-[0_14px_22px_rgba(26,26,26,0.26)]"
@@ -500,7 +502,7 @@ export function WorkGrid() {
                     onClick={() => jumpToCard(idx)}
                     style={{ zIndex: isActive ? 20 : count - idx }}
                     className={`relative h-9 w-9 shrink-0 overflow-hidden rounded-full border-2 bg-charcoal transition-transform duration-200 focus-visible:z-30 sm:h-10 sm:w-10 ${
-                      idx > 0 ? "-ml-2" : ""
+                      idx > 0 ? "-ml-2.5 sm:-ml-3" : ""
                     } ${
                       isActive
                         ? "scale-110 border-orange ring-2 ring-orange/40"
@@ -586,7 +588,7 @@ export function WorkGrid() {
                         viewTransitionName: `work-${project.slug}`,
                       }}
                       className={`absolute top-0 left-0 aspect-[3/4.05] h-full overflow-hidden rounded-[22px] border-2 border-charcoal bg-charcoal shadow-[9px_9px_0_0_#1A1A1A] will-change-transform ${
-                        isActive && project.driveId
+                        isActive && hasReel(project)
                           ? "cursor-pointer"
                           : isActive
                             ? ""
@@ -603,7 +605,7 @@ export function WorkGrid() {
                         draggable={false}
                       />
 
-                      {project.driveId && isActive && (
+                      {hasReel(project) && isActive && (
                         <span
                           aria-hidden="true"
                           className="pointer-events-none absolute top-[40%] left-1/2 z-10 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-charcoal bg-orange text-black shadow-[4px_4px_0_0_#1A1A1A] transition-transform duration-200"
@@ -623,14 +625,14 @@ export function WorkGrid() {
 
                       <a
                         href={`/work/${project.slug}`}
-                        data-cursor={project.driveId ? "PLAY" : "VIEW"}
+                        data-cursor={hasReel(project) ? "PLAY" : "VIEW"}
                         onClick={(e) => {
                           e.stopPropagation();
                           navigateToProject(e, project);
                         }}
                         className={`absolute top-4 left-4 z-10 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-[11px] font-semibold tracking-[0.04em] shadow-[3px_3px_0_0_rgba(26,26,26,0.45)] transition-transform duration-200 hover:scale-105 ${pillStyle}`}
                       >
-                        {project.driveId ? (
+                        {hasReel(project) ? (
                           <svg
                             viewBox="0 0 16 16"
                             aria-hidden="true"
@@ -663,8 +665,8 @@ export function WorkGrid() {
                             />
                           </svg>
                         )}
-                        <span>{project.driveId ? "Play Reel" : "See It Live"}</span>
-                        {!project.driveId && <span aria-hidden="true">↗</span>}
+                        <span>{hasReel(project) ? "Play Reel" : "See It Live"}</span>
+                        {!hasReel(project) && <span aria-hidden="true">↗</span>}
                       </a>
 
                       <span className="pointer-events-none absolute top-4 right-4 rounded-full bg-cream/92 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-[0.08em] text-charcoal uppercase">
@@ -675,19 +677,19 @@ export function WorkGrid() {
                         <h3 className="font-display text-3xl leading-[0.95] text-cream uppercase xl:text-4xl">
                           {project.title}
                         </h3>
-                        <p className="mt-2 line-clamp-2 text-sm leading-snug text-cream/85">
+                        <p className="mt-2 line-clamp-3 text-sm leading-snug text-cream/85">
                           {project.description}
                         </p>
                         <a
                           href={`/work/${project.slug}`}
-                          data-cursor={project.driveId ? "PLAY" : "VIEW"}
+                          data-cursor={hasReel(project) ? "PLAY" : "VIEW"}
                           onClick={(e) => {
                             e.stopPropagation();
                             navigateToProject(e, project);
                           }}
                           className="mt-4 inline-flex items-center gap-1.5 border-b-2 border-cream pb-0.5 font-mono text-xs font-semibold tracking-[0.06em] text-cream uppercase transition-opacity hover:opacity-80"
                         >
-                          <span>{project.driveId ? "Watch Reel" : "View Project"}</span>
+                          <span>{hasReel(project) ? "Watch Reel" : "View Project"}</span>
                           <span aria-hidden="true">↗</span>
                         </a>
                       </div>
@@ -711,10 +713,10 @@ export function WorkGrid() {
                         swipeCardRefs.current[idx] = node;
                       }}
                       onClick={() => {
-                        if (project.driveId) setPlayingProject(project);
+                        if (hasReel(project)) setPlayingProject(project);
                       }}
                       className={`relative aspect-[3/3.85] w-[78vw] max-w-[310px] shrink-0 snap-start overflow-hidden rounded-[22px] border-2 border-charcoal bg-charcoal shadow-[7px_7px_0_0_#1A1A1A] sm:aspect-[3/4.05] sm:w-[46%] sm:max-w-none ${
-                        project.driveId ? "cursor-pointer" : ""
+                        hasReel(project) ? "cursor-pointer" : ""
                       }`}
                     >
                       <Image
@@ -724,7 +726,7 @@ export function WorkGrid() {
                         sizes="(max-width: 640px) 78vw, 44vw"
                         className="object-cover"
                       />
-                      {project.driveId && (
+                      {hasReel(project) && (
                         <span
                           aria-hidden="true"
                           className="pointer-events-none absolute top-[40%] left-1/2 z-10 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-charcoal bg-orange text-black shadow-[3px_3px_0_0_#1A1A1A]"
@@ -746,7 +748,7 @@ export function WorkGrid() {
                         }}
                         className={`absolute top-3.5 left-3.5 z-10 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-mono text-[10px] font-semibold shadow-[3px_3px_0_0_rgba(26,26,26,0.45)] sm:top-4 sm:left-4 sm:px-3.5 sm:text-[11px] ${pillStyle}`}
                       >
-                        <span>{project.driveId ? "▶ Play Reel" : "See It Live ↗"}</span>
+                        <span>{hasReel(project) ? "▶ Play Reel" : "See It Live ↗"}</span>
                       </a>
                       <span className="pointer-events-none absolute top-3.5 right-3.5 rounded-full bg-cream/92 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-[0.08em] text-charcoal uppercase sm:top-4 sm:right-4">
                         {project.tag ?? project.category}
@@ -755,7 +757,7 @@ export function WorkGrid() {
                         <h3 className="font-display text-[1.75rem] leading-[0.94] text-cream uppercase sm:text-3xl">
                           {project.title}
                         </h3>
-                        <p className="mt-2 line-clamp-3 text-[13px] leading-snug text-cream/88 sm:line-clamp-2 sm:text-sm">
+                        <p className="mt-2 line-clamp-3 text-[13px] leading-snug text-cream/88 sm:line-clamp-3 sm:text-sm">
                           {project.description}
                         </p>
                         <a
@@ -766,7 +768,7 @@ export function WorkGrid() {
                           }}
                           className="mt-3 inline-flex items-center gap-1.5 border-b-2 border-cream pb-0.5 font-mono text-[11px] font-semibold tracking-[0.06em] text-cream uppercase sm:text-xs"
                         >
-                          <span>{project.driveId ? "Watch Reel" : "View Project"}</span>
+                          <span>{hasReel(project) ? "Watch Reel" : "View Project"}</span>
                           <span aria-hidden="true">↗</span>
                         </a>
                       </div>
@@ -780,7 +782,8 @@ export function WorkGrid() {
       </div>
 
       {/* Inline 9:16 Reel Player Modal — portaled to body so GSAP pins & header never clip it */}
-      {playingProject?.driveId &&
+      {playingProject &&
+        hasReel(playingProject) &&
         typeof document !== "undefined" &&
         createPortal(
           <div
@@ -792,7 +795,11 @@ export function WorkGrid() {
           >
             <div
               onClick={(e) => e.stopPropagation()}
-              className="flex max-h-[calc(100svh-32px)] w-full max-w-[min(92vw,calc((100svh-120px)*0.5625))] flex-col overflow-hidden rounded-[22px] border-2 border-cream bg-charcoal shadow-[0_24px_60px_rgba(0,0,0,0.6)]"
+              className={`flex max-h-[calc(100svh-32px)] w-full flex-col overflow-hidden rounded-[22px] border-2 border-cream bg-charcoal shadow-[0_24px_60px_rgba(0,0,0,0.6)] ${
+                playingProject.aspect === "landscape"
+                  ? "max-w-[min(92vw,calc((100svh-120px)*1.7778))]"
+                  : "max-w-[min(92vw,calc((100svh-120px)*0.5625))]"
+              }`}
             >
               <div className="flex shrink-0 items-center justify-between gap-3 border-b border-cream/20 px-4 py-3 text-cream">
                 <p className="min-w-0 truncate font-display text-lg leading-none uppercase sm:text-xl">
@@ -808,14 +815,33 @@ export function WorkGrid() {
                 </button>
               </div>
 
-              <div className="relative aspect-[9/16] w-full flex-1 overflow-hidden rounded-b-[20px] bg-black">
-                <iframe
-                  src={`https://drive.google.com/file/d/${playingProject.driveId}/preview`}
-                  title={playingProject.title}
-                  allow="autoplay; fullscreen"
-                  allowFullScreen
-                  className="h-full w-full border-0"
-                />
+              <div
+                className={`relative w-full flex-1 overflow-hidden rounded-b-[20px] bg-black ${
+                  playingProject.aspect === "landscape"
+                    ? "aspect-[16/9]"
+                    : "aspect-[9/16]"
+                }`}
+              >
+                {playingProject.video ? (
+                  <video
+                    src={playingProject.video}
+                    poster={playingProject.thumbnail}
+                    controls
+                    autoPlay
+                    playsInline
+                    preload="auto"
+                    aria-label={playingProject.title}
+                    className="h-full w-full bg-black object-contain"
+                  />
+                ) : (
+                  <iframe
+                    src={`https://drive.google.com/file/d/${playingProject.driveId}/preview`}
+                    title={playingProject.title}
+                    allow="autoplay; fullscreen"
+                    allowFullScreen
+                    className="h-full w-full border-0"
+                  />
+                )}
               </div>
             </div>
           </div>,

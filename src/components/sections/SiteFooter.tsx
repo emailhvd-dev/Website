@@ -90,12 +90,12 @@ export function SiteFooter() {
             </div>
           </div>
 
-          {/* Right open footer space filled boldly with footer.png 3D sticker */}
+          {/* Right open footer space filled boldly with Good Ideas 3D sticker */}
           <div className="flex justify-center lg:col-span-5 lg:justify-end">
-            <div className="relative aspect-[677/760] w-full max-w-[340px] sm:max-w-[400px] lg:max-w-[460px]">
+            <div className="relative aspect-[734/820] w-full max-w-[340px] sm:max-w-[400px] lg:max-w-[460px]">
               <Image
-                src="/3d/footer-3d.webp"
-                alt="Good ideas can happen anywhere — Harshvardhan waving with a laptop"
+                src="/3d/footer-3d-ideas.webp"
+                alt="Good ideas can happen anywhere — Harshvardhan with a laptop"
                 fill
                 sizes="(max-width: 1024px) 380px, 460px"
                 className="object-contain object-bottom drop-shadow-[0_20px_32px_rgba(0,0,0,0.5)]"

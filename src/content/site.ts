@@ -401,7 +401,7 @@ export const SITE_COPY = {
       "₹5L+",
       "Not sure yet",
     ],
-    location: "Jaipur, India / available pan-India",
+    location: "BASED ON EARTH. AVAILABLE WORLDWIDE.",
     instagramHandle: "@user.hvd",
     instagramUrl: "https://www.instagram.com/user.hvd/",
   },

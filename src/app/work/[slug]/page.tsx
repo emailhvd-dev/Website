@@ -70,7 +70,27 @@ export default async function CaseStudyPage({
             </p>
           )}
 
-          {project.driveId ? (
+          {project.video ? (
+            <div className="mt-10 flex justify-center">
+              <div
+                className={`relative w-full overflow-hidden rounded-[22px] border-2 border-charcoal bg-black shadow-[9px_9px_0_0_#1A1A1A] ${
+                  project.aspect === "landscape"
+                    ? "aspect-[16/9] max-w-[960px]"
+                    : "aspect-[9/16] max-h-[78vh] max-w-[420px]"
+                }`}
+              >
+                <video
+                  src={project.video}
+                  poster={project.thumbnail}
+                  controls
+                  playsInline
+                  preload="metadata"
+                  aria-label={project.title}
+                  className="h-full w-full bg-black object-contain"
+                />
+              </div>
+            </div>
+          ) : project.driveId ? (
             <div className="mt-10 flex justify-center">
               <div className="relative aspect-[9/16] max-h-[78vh] w-full max-w-[420px] overflow-hidden rounded-[22px] border-2 border-charcoal bg-black shadow-[9px_9px_0_0_#1A1A1A]">
                 <iframe

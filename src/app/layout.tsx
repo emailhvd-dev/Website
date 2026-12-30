@@ -37,7 +37,7 @@ const caveat = Caveat({
 export const metadata: Metadata = {
   title: "HVD — Content that converts.",
   description:
-    "Strategy. Content. Design. Digital chaos. Creative studio based in Jaipur, India.",
+    "Strategy. Content. Design. Digital chaos. BASED ON EARTH. AVAILABLE WORLDWIDE.",
 };
 
 export default function RootLayout({

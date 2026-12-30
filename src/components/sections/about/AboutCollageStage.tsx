@@ -51,9 +51,47 @@ const MOTION_MAP: Record<AboutLayerKey, LayerSpec> = {
 export interface AboutCardData {
   id: "think" | "shoot" | "build";
   src: string;
+  video?: string;
   alt: string;
   letter: "H" | "V" | "D";
   fullForm: string;
+}
+
+function AboutCardMedia({
+  card,
+  sizes,
+  imgClassName,
+  reduced,
+}: {
+  card: AboutCardData;
+  sizes: string;
+  imgClassName: string;
+  reduced: boolean;
+}) {
+  if (card.video && !reduced) {
+    return (
+      <video
+        src={card.video}
+        poster={card.src}
+        aria-label={card.alt}
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="auto"
+        className="h-full w-full object-cover"
+      />
+    );
+  }
+  return (
+    <Image
+      src={card.src}
+      alt={card.alt}
+      fill
+      sizes={sizes}
+      className={imgClassName}
+    />
+  );
 }
 
 interface AboutCollageStageProps {
@@ -191,12 +229,11 @@ export function AboutCollageStage({
                 </span>
               )}
               <div className="relative aspect-[16/10] w-full overflow-hidden rounded-t-[16px] border-b-2 border-charcoal sm:aspect-[4/3]">
-                <Image
-                  src={card.src}
-                  alt={card.alt}
-                  fill
+                <AboutCardMedia
+                  card={card}
                   sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 30vw"
-                  className={`object-cover ${idx === 2 ? "object-center" : "object-top"}`}
+                  imgClassName={`object-cover ${idx === 2 ? "object-center" : "object-top"}`}
+                  reduced={reduced}
                 />
               </div>
               <figcaption className="flex items-center justify-between gap-2 rounded-b-[16px] bg-cream px-3.5 py-2.5 text-charcoal">
@@ -291,12 +328,11 @@ export function AboutCollageStage({
               }}
               className="pointer-events-auto absolute top-[12%] left-[5%] aspect-[4/3] w-[44%] overflow-hidden rounded-lg border-[3px] border-cream bg-cream shadow-[0_18px_34px_-16px_rgba(26,26,26,0.5)]"
             >
-              <Image
-                src={thinkCard.src}
-                alt={thinkCard.alt}
-                fill
+              <AboutCardMedia
+                card={thinkCard}
                 sizes="(max-width: 1440px) 24vw, 310px"
-                className="object-cover object-top"
+                imgClassName="object-cover object-top"
+                reduced={reduced}
               />
             </figure>
           </div>
@@ -327,12 +363,11 @@ export function AboutCollageStage({
               }}
               className="pointer-events-auto absolute top-[15%] right-[5%] aspect-[4/3] w-[46%] overflow-hidden rounded-lg border-[3px] border-cream bg-cream shadow-[0_20px_38px_-16px_rgba(26,26,26,0.52)]"
             >
-              <Image
-                src={shootCard.src}
-                alt={shootCard.alt}
-                fill
+              <AboutCardMedia
+                card={shootCard}
                 sizes="(max-width: 1440px) 25vw, 320px"
-                className="object-cover object-top"
+                imgClassName="object-cover object-top"
+                reduced={reduced}
               />
             </figure>
           </div>
@@ -363,12 +398,11 @@ export function AboutCollageStage({
               }}
               className="pointer-events-auto absolute bottom-[6%] left-[25%] aspect-[4/3] w-[50%] overflow-hidden rounded-lg border-[3px] border-cream bg-cream shadow-[0_24px_42px_-16px_rgba(26,26,26,0.56)]"
             >
-              <Image
-                src={buildCard.src}
-                alt={buildCard.alt}
-                fill
+              <AboutCardMedia
+                card={buildCard}
                 sizes="(max-width: 1440px) 26vw, 340px"
-                className="object-cover object-center"
+                imgClassName="object-cover object-center"
+                reduced={reduced}
               />
             </figure>
           </div>

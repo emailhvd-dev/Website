@@ -75,11 +75,31 @@ export function AboutSection({
   }, [wordRevealProgress]);
 
   const words = SITE_COPY.about.body.split(" ");
-  const [p1, p2, p3] = SITE_COPY.about.photos;
   const cards: [AboutCardData, AboutCardData, AboutCardData] = [
-    { id: "think", src: p1.src, alt: p1.alt, letter: "H", fullForm: "Human Creativity" },
-    { id: "shoot", src: p2.src, alt: p2.alt, letter: "V", fullForm: "Visual Production" },
-    { id: "build", src: p3.src, alt: p3.alt, letter: "D", fullForm: "Digital Innovation" },
+    {
+      id: "think",
+      src: "/about/human-creativity-poster.webp",
+      video: "/about/human-creativity.mp4",
+      alt: "Behind the scenes creative direction and camera viewfinder shoot",
+      letter: "H",
+      fullForm: "Human Creativity",
+    },
+    {
+      id: "shoot",
+      src: "/about/visual-production-poster.webp",
+      video: "/about/visual-production.mp4",
+      alt: "Cinema camera studio smoke shoot and focus monitoring",
+      letter: "V",
+      fullForm: "Visual Production",
+    },
+    {
+      id: "build",
+      src: "/about/digital-innovation-poster.webp",
+      video: "/about/digital-innovation.mp4",
+      alt: "Team strategy and live digital client call on laptop",
+      letter: "D",
+      fullForm: "Digital Innovation",
+    },
   ];
 
   return (
