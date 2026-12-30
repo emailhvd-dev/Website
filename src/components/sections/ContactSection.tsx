@@ -137,6 +137,14 @@ export function ContactSection() {
             <p>{SITE_COPY.contact.location}</p>
             <p>
               <a
+                href={`mailto:${SITE_COPY.contact.email}`}
+                className="underline underline-offset-4 transition-opacity hover:opacity-75"
+              >
+                {SITE_COPY.contact.email}
+              </a>
+            </p>
+            <p>
+              <a
                 href={SITE_COPY.contact.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"

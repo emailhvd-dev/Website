@@ -140,7 +140,7 @@ export async function POST(req: Request) {
   }
 
   const apiKey = process.env.RESEND_API_KEY?.trim();
-  const recipient = process.env.ENQUIRY_TO?.trim() || "email.hvd@gmail.com";
+  const recipient = process.env.ENQUIRY_TO?.trim() || "collab@hvdcreative4os.in";
   const fromAddress =
     process.env.ENQUIRY_FROM?.trim() || "HVD Website <onboarding@resend.dev>";
 
@@ -149,7 +149,7 @@ export async function POST(req: Request) {
       {
         ok: false,
         error:
-          "Enquiry delivery is not configured yet. Please email email.hvd@gmail.com or reach out on Instagram @user.hvd in the meantime.",
+          "Enquiry delivery is not configured yet. Please email collab@hvdcreative4os.in or reach out on Instagram @user.hvd in the meantime.",
       },
       { status: 503 }
     );

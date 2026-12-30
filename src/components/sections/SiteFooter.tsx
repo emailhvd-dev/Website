@@ -47,6 +47,14 @@ export function SiteFooter() {
               <li>{SITE_COPY.contact.location}</li>
               <li>
                 <a
+                  href={`mailto:${SITE_COPY.contact.email}`}
+                  className="underline underline-offset-4 hover:opacity-80"
+                >
+                  {SITE_COPY.contact.email}
+                </a>
+              </li>
+              <li>
+                <a
                   href={SITE_COPY.contact.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"

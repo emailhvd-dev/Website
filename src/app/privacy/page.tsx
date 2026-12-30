@@ -30,7 +30,14 @@ export default function PrivacyPage() {
               to your enquiry.
             </p>
             <p>
-              For privacy requests, contact HVD via Instagram{" "}
+              For privacy requests, email{" "}
+              <a
+                href={`mailto:${SITE_COPY.contact.email}`}
+                className="underline underline-offset-4 hover:text-orange"
+              >
+                {SITE_COPY.contact.email}
+              </a>{" "}
+              or contact HVD via Instagram{" "}
               <a
                 href={SITE_COPY.contact.instagramUrl}
                 target="_blank"

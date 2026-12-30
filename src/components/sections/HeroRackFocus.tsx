@@ -389,10 +389,10 @@ export function HeroRackFocus() {
                 className="group mt-5 inline-flex flex-wrap items-center gap-3 rounded-full py-1 transition-opacity hover:opacity-85 sm:mt-6"
               >
                 <div className="flex items-center">
-                  {SITE_COPY.feedback.items.map((client, idx) => (
+                  {SITE_COPY.feedback.items.slice(0, 8).map((client, idx) => (
                     <span
                       key={client.id}
-                      style={{ zIndex: SITE_COPY.feedback.items.length - idx }}
+                      style={{ zIndex: 8 - idx }}
                       className={`inline-flex transition-transform duration-200 group-hover:translate-x-[1px] ${
                         idx > 0 ? "-ml-2.5" : ""
                       }`}
